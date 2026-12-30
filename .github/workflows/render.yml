@@ -1,0 +1,38 @@
+name: render
+on:
+  push:
+    paths: ['episodes/*/episode.js']
+  workflow_dispatch:
+    inputs:
+      episode: {description: 'episode folder name', required: true}
+permissions:
+  contents: write
+concurrency: {group: render, cancel-in-progress: false}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            model
+            node_modules
+            fonts
+          key: kit-${{ hashFiles('setup.sh') }}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && bash setup.sh
+      - name: Render and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PICK: ${{ github.event.inputs.episode }}
+        run: |
+          set -e
+          if [ -n "$PICK" ]; then list="$PICK"; else list=$(git diff --name-only HEAD~1 HEAD -- 'episodes/*/episode.js' | cut -d/ -f2 | sort -u); fi
+          for e in $list; do
+            case "$e" in *[!a-z0-9-]*) echo "bad name"; exit 1;; esac
+            python3 make.py voice "episodes/$e" && python3 make.py render "episodes/$e" && python3 make.py finish "episodes/$e" "$e.mp4"
+            gh release delete "$e" --yes --cleanup-tag 2>/dev/null || true
+            gh release create "$e" "episodes/$e/$e.mp4" "episodes/$e/check.jpg" --title "$e" --notes "Rendered from episodes/$e"
+          done
