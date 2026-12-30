@@ -1,0 +1,57 @@
+{
+ "title": "The Skyscraper They Secretly Fixed at Night",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "lines": [
+  {
+   "id": "a",
+   "say": "In nineteen seventy-eight, this New York skyscraper was full of office workers when its own engineer realized a storm might knock it down.",
+   "show": "In 1978, this New York skyscraper was full of office workers when its own engineer realized a storm might knock it down.",
+   "gap": 0.18
+  },
+  {
+   "id": "b",
+   "say": "Citicorp Center stands on giant stilts. But they're in the middle of each side, not at the corners, because a church sits under one of them.",
+   "gap": 0.15
+  },
+  {
+   "id": "c",
+   "say": "That made wind hitting the corners a big worry. So engineer William luh Measure ran the numbers again.",
+   "show": "That made wind hitting the corners a big worry. So engineer William LeMessurier ran the numbers again.",
+   "gap": 0.15
+  },
+  {
+   "id": "d",
+   "say": "The giant steel braces inside were supposed to be welded. They'd been bolted instead, which was weaker.",
+   "gap": 0.18
+  },
+  {
+   "id": "e",
+   "say": "His estimate: if a storm cut the power, winds strong enough to topple the tower could hit about once every sixteen years.",
+   "show": "His estimate: if a storm cut the power, winds strong enough to topple the tower could hit about once every 16 years.",
+   "gap": 0.2
+  },
+  {
+   "id": "f",
+   "say": "So welders came in after dark and covered the joints with steel plates. By morning, everyone was back at their desks. The public was told it was routine.",
+   "gap": 0.15
+  },
+  {
+   "id": "g",
+   "say": "Then, with the job half done, Hurricane Ella headed for New York. And then, it turned out to sea.",
+   "gap": 0.25
+  },
+  {
+   "id": "h",
+   "say": "The real story stayed hidden until nineteen ninety-five.",
+   "show": "The real story stayed hidden until 1995.",
+   "gap": 0.3
+  },
+  {
+   "id": "i",
+   "say": "But here's the twist. In twenty nineteen, government scientists ran the numbers again. Corner winds weren't the bigger threat. The tower may have been safe all along.",
+   "show": "But here's the twist. In 2019, government scientists ran the numbers again. Corner winds weren't the bigger threat. The tower may have been safe all along.",
+   "gap": 0.2
+  }
+ ]
+}
