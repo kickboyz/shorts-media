@@ -1,4 +1,4 @@
-// Worked example: the Citicorp Center Short. Read this to see how scenes, cuts and labels are built; do not reuse its scenes in a new video.
+// Worked example: the Citicorp Center Short. Study how scenes, cuts and labels are built; give every new video its own scenes.
 import {THREE,W,H,V3,C,clamp,lerp,ss,eo,pop,rng,mat,orb,look,beam,halo,city as makeCity,landMap,windSystem,rainSystem,arrow as mkArrow,x,P2,rr,big as big1,tag,run} from '/kit/lib.js';
 const rnd=rng(7);
 // ---------- city scene
