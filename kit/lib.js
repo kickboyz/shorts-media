@@ -1,7 +1,7 @@
-// Shorts kit: shared drawing library. Vertical 1080x1920, deterministic: every frame is draw(t).
+// Shorts kit: shared drawing library. Vertical 1080x1920, or widescreen 1920x1080 when script.json has "wide": true. Deterministic: every frame is draw(t).
 import * as THREE from 'three';
 export {THREE};
-export const W=1080,H=1920,V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+export const WIDE=!!window.WIDE,W=WIDE?1920:1080,H=WIDE?1080:1920,V3=(x,y,z)=>new THREE.Vector3(x,y,z);
 // Palette: white model world, orange = danger/what matters, teal = wind/water/force, amber = highlight, ink = night + outlines
 export const C={sky:'#c9d6dc',clay:'#eceeec',clay2:'#dfe3e2',ink:'#0c1a2a',night:'#0a1626',hot:'#ff4f1a',wind:'#0b8f9c',glow:'#ffc046',steel:'#7d8b96'};
 export const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,u)=>a+(b-a)*u;
@@ -53,18 +53,23 @@ export async function landMap(scene,{box:bx,center,k=1.25,depth=.45,color='#ecee
 const o=document.getElementById('o');export const x=o.getContext('2d');
 export const P2=(v,c)=>{const p=v.clone().project(c);return[(p.x+1)/2*W,(1-p.y)/2*H]};   // 3D point -> screen pixels
 export const rr=(a,b,w,h,q)=>{x.beginPath();x.roundRect(a,b,w,h,q)};
-export function big(txt,y,size,{c='#fff',s=1,a=1,cx=540,st=C.ink,lw=.13}={}){if(a<=0||s<=0)return;x.save();x.globalAlpha=a;x.translate(cx,y);x.scale(s,s);x.font=`${size}px AB`;x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='round';x.lineWidth=size*lw;x.strokeStyle=st;x.strokeText(txt,0,0);x.fillStyle=c;x.fillText(txt,0,0);x.restore()}
+export function big(txt,y,size,{c='#fff',s=1,a=1,cx=W/2,st=C.ink,lw=.13}={}){if(a<=0||s<=0)return;x.save();x.globalAlpha=a;x.translate(cx,y);x.scale(s,s);x.font=`${size}px AB`;x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='round';x.lineWidth=size*lw;x.strokeStyle=st;x.strokeText(txt,0,0);x.fillStyle=c;x.fillText(txt,0,0);x.restore()}
 export function tag(txt,px,py,{bg=C.ink,c='#fff',s=1,size=40}={}){if(s<=0)return;x.save();x.translate(px,py);x.scale(s,s);x.font=`800 ${size}px DM`;const w=x.measureText(txt).width;x.fillStyle=bg;rr(-w/2-24,-size*.78,w+48,size*1.56,14);x.fill();x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,0,3);x.restore()}
+// widescreen chapters: list=[[start,number,title],...]. A big number slams in at each start, then a small badge stays top left with a progress row
+export function chapters(t,list){const i=list.findLastIndex(c=>t>=c[0]);if(i<0)return;const[s,n,title,end]=list[i];if(end&&t>end)return;const u=t-s,k=ss(1.75,2.15,u);
+ if(k<1){x.save();x.globalAlpha=1-k;const g=x.createLinearGradient(0,0,1150,0);g.addColorStop(0,'rgba(8,18,32,.86)');g.addColorStop(1,'rgba(8,18,32,0)');x.fillStyle=g;x.fillRect(0,0,1150,H);const p=pop(s,t,.32);x.translate(110,560);x.scale(.7+.3*p,.7+.3*p);x.textAlign='left';x.textBaseline='alphabetic';x.font='430px AB';x.fillStyle=C.hot;x.fillText(n,-14,110);x.font='76px AB';x.fillStyle='#fff';String(title).split('|').forEach((l,j)=>x.fillText(l,0,225+j*84));x.restore()}
+ if(k>0){x.save();x.globalAlpha=k;x.font='800 32px DM';const T=String(title).replace('|',' '),w=x.measureText(T).width;x.fillStyle='rgba(12,26,42,.88)';rr(48,44,w+128,66,16);x.fill();x.fillStyle=C.hot;rr(48,44,86,66,16);x.fill();x.fillStyle='#fff';x.textBaseline='middle';x.textAlign='center';x.font='40px AB';x.fillText(n,91,79);x.textAlign='left';x.font='800 32px DM';x.fillText(T,154,79);
+  list.forEach((c,j)=>{x.fillStyle=j<i?'rgba(255,255,255,.75)':j===i?C.hot:'rgba(255,255,255,.28)';rr(48+j*38,122,32,7,3.5);x.fill()});x.restore()}}
 let words=[],chunks=[];
-function captions(t){const k=chunks.find(c=>t>=c.s&&t<c.e);if(!k)return;const size=78;x.font=`${size}px AB`;const sp=x.measureText(' ').width*1.05,lines=[[]];let w=0;k.w.forEach(q=>{const m=x.measureText(q[0]).width;if(w+m>850&&lines[lines.length-1].length){lines.push([]);w=0}lines[lines.length-1].push([q,m]);w+=m+sp});
- const n=pop(k.s,t,.16);x.save();x.translate(520,1370);x.scale(.86+.14*n,.86+.14*n);x.lineJoin='round';x.textBaseline='alphabetic';x.textAlign='left';
- lines.forEach((L,i)=>{const tw=L.reduce((a,b)=>a+b[1],0)+sp*(L.length-1);let X=-tw/2;const Y=(i-(lines.length-1)/2)*size*1.12+size*.35;L.forEach(([q,m])=>{const act=t>=q[1]-.03&&t<q[2]+.04;x.lineWidth=20;x.strokeStyle=C.ink;x.strokeText(q[0],X,Y);x.fillStyle=act?C.glow:'#fff';x.fillText(q[0],X,Y);X+=m+sp})});x.restore()}
+function captions(t){const k=chunks.find(c=>t>=c.s&&t<c.e);if(!k)return;const size=WIDE?52:78;x.font=`${size}px AB`;const sp=x.measureText(' ').width*1.05,lines=[[]];let w=0;k.w.forEach(q=>{const m=x.measureText(q[0]).width;if(w+m>(WIDE?1300:850)&&lines[lines.length-1].length){lines.push([]);w=0}lines[lines.length-1].push([q,m]);w+=m+sp});
+ const n=pop(k.s,t,.16);x.save();x.translate(WIDE?960:520,WIDE?985:1370);x.scale(.86+.14*n,.86+.14*n);x.lineJoin='round';x.textBaseline='alphabetic';x.textAlign='left';
+ lines.forEach((L,i)=>{const tw=L.reduce((a,b)=>a+b[1],0)+sp*(L.length-1);let X=-tw/2;const Y=(i-(lines.length-1)/2)*size*1.12+size*.35;L.forEach(([q,m])=>{const act=t>=q[1]-.03&&t<q[2]+.04;x.lineWidth=WIDE?14:20;x.strokeStyle=C.ink;x.strokeText(q[0],X,Y);x.fillStyle=act?C.glow:'#fff';x.fillText(q[0],X,Y);X+=m+sp})});x.restore()}
 // ---------- runner. episode.js calls run({setup,draw,sound})
 //  setup(api): async, builds scenes. api.at(id,word,n=0) = second the n-th match of a spoken word starts; api.start(id) = when a line starts (scene cut point); api.dur
 //  draw(t): returns {scene,cam,overlay}. sound(): returns [[name,time,gain,pan?],...] and beds [[bed,from,to,gain],...]
 export async function run({setup,draw,sound}){const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H,false);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;
  try{const j=await(await fetch('/ep/timing.json')).json();words=j.words;await Promise.all([document.fonts.load('80px AB'),document.fonts.load('800 40px DM')]);
- let cur=null;words.forEach((w,i)=>{const n=words[i+1];if(!cur)cur={w:[],s:w[1]};cur.w.push(w);const len=cur.w.map(q=>q[0]).join(' ').length;if(!n||n[3]!==w[3]||/[.,:?!]$/.test(w[0])||cur.w.length>=4||len+(n?n[0].length:0)>21){cur.e=w[2]+.05;chunks.push(cur);cur=null}});
+ let cur=null;words.forEach((w,i)=>{const n=words[i+1];if(!cur)cur={w:[],s:w[1]};cur.w.push(w);const len=cur.w.map(q=>q[0]).join(' ').length;if(!n||n[3]!==w[3]||/[.,:?!]$/.test(w[0])||cur.w.length>=(WIDE?8:4)||len+(n?n[0].length:0)>(WIDE?40:21)){cur.e=w[2]+.05;chunks.push(cur);cur=null}});
  chunks.forEach((k,i)=>{const n=chunks[i+1];if(n)k.e=Math.min(n.s,k.e+.45);else k.e+=.5;k.s-=.03});
  const at=(id,w,n=0)=>{const L=words.filter(q=>q[3]===id&&q[0].toLowerCase().replace(/[^a-z0-9']/g,'')===w.toLowerCase());if(!L[n])throw new Error(`no word "${w}" #${n} in line ${id}: `+words.filter(q=>q[3]===id).map(q=>q[0]).join(' '));return L[n][1]};
  await setup({at,start:id=>j.cues[id][0]-.08,dur:j.dur,renderer:r});
