@@ -1,0 +1,65 @@
+{
+ "title": "Why Someone Drilled a Hole in Your Plane Window",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "lines": [
+  {
+   "id": "a",
+   "say": "Somebody drilled a hole in your airplane window. On purpose. And it's there to protect you.",
+   "gap": 0.2
+  },
+  {
+   "id": "b",
+   "say": "Up here, the air inside the cabin pushes out on every window, with more than seven pounds on every square inch.",
+   "show": "Up here, the air inside the cabin pushes out on every window, with more than 7 pounds on every square inch.",
+   "gap": 0.2
+  },
+  {
+   "id": "c",
+   "say": "So your window is really three windows. The one you can touch? Just a scratch cover. It holds back nothing.",
+   "show": "So your window is really 3 windows. The one you can touch? Just a scratch cover. It holds back nothing.",
+   "gap": 0.15
+  },
+  {
+   "id": "d",
+   "say": "Behind it are two tough panes. And the outer one takes the entire load.",
+   "show": "Behind it are 2 tough panes. And the outer one takes the entire load.",
+   "gap": 0.15
+  },
+  {
+   "id": "e",
+   "say": "That's because of the hole. It lets cabin air slip through, so the middle pane gets pushed the same on both sides. It feels nothing.",
+   "gap": 0.2
+  },
+  {
+   "id": "f",
+   "say": "But what if that outer pane cracks? Now the middle one takes over. It's a fresh spare, and it's strong enough to hold.",
+   "gap": 0.15
+  },
+  {
+   "id": "g",
+   "say": "The hole also lets damp air out, so your view doesn't fog up. That's why frost sometimes grows right around it.",
+   "gap": 0.2
+  },
+  {
+   "id": "h",
+   "say": "And here's the strange part. A crack in that spare pane, the one doing nothing, can ground the whole plane.",
+   "gap": 0.15
+  },
+  {
+   "id": "i",
+   "say": "So on your next flight, look for that tiny hole. It's what keeps your backup, a backup.",
+   "gap": 0.2
+  },
+  {
+   "id": "j",
+   "say": "And now that you know: window seat, or aisle? Tell me in the comments.",
+   "gap": 0.2
+  }
+ ],
+ "sources": [
+  "https://gizmodo.com/why-is-there-a-hole-in-airplane-windows-1703660371",
+  "https://thepointsguy.com/airline/what-are-airplane-windows-made-of",
+  "https://www.airtraveler.club/insider/aircraft-types/why-middle-airplane-window-pane-is-both-structural-and-backup/"
+ ]
+}
