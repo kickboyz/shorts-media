@@ -1,0 +1,74 @@
+{
+ "title": "Cut Every Elevator Cable and This Happens",
+ "voice": "am_michael",
+ "speed": 1.13,
+ "lines": [
+  {
+   "id": "a",
+   "say": "Cut every cable on this elevator, and it still won't crash. But what it can do is way stranger.",
+   "gap": 0.2
+  },
+  {
+   "id": "b",
+   "say": "Elevators like this hang from four to eight cables. Usually, just one could hold you.",
+   "show": "Elevators like this hang from 4 to 8 cables. Usually, just one could hold you.",
+   "gap": 0.18
+  },
+  {
+   "id": "c",
+   "say": "But say they all snap. The car drops. And a wheel at the top of the shaft feels it moving too fast.",
+   "gap": 0.12
+  },
+  {
+   "id": "d",
+   "say": "That wheel trips a brake, right under your feet. Steel jaws bite the rails, and you stop within a few feet.",
+   "gap": 0.2
+  },
+  {
+   "id": "e",
+   "say": "In eighteen fifty-four, Elisha Otis proved the idea on himself. He rode up in front of a crowd, and cut the rope. It dropped a few inches.",
+   "show": "In 1854, Elisha Otis proved the idea on himself. He rode up in front of a crowd, and cut the rope. It dropped a few inches.",
+   "gap": 0.2
+  },
+  {
+   "id": "f",
+   "say": "But in nineteen forty-five, a bomber lost in fog hit the Empire State Building. It wrecked one elevator's cables, and its brake cable too.",
+   "show": "But in 1945, a bomber lost in fog hit the Empire State Building. It wrecked one elevator's cables, and its brake cable too.",
+   "gap": 0.15
+  },
+  {
+   "id": "g",
+   "say": "Betty Lou Oliver fell seventy-five floors. Trapped air likely slowed the car, broken cables cushioned it like a spring, and she lived.",
+   "show": "Betty Lou Oliver fell 75 floors. Trapped air likely slowed the car, broken cables cushioned it like a spring, and she lived.",
+   "gap": 0.25
+  },
+  {
+   "id": "h",
+   "say": "Now, the strange part. On the other end of your cables is a counterweight, heavier than the empty car.",
+   "gap": 0.15
+  },
+  {
+   "id": "i",
+   "say": "So if the main brake ever failed with just you inside, you wouldn't fall down. You'd fall up.",
+   "gap": 0.3
+  },
+  {
+   "id": "j",
+   "say": "That's why new elevators get extra protection, just for going up.",
+   "gap": 0.25
+  },
+  {
+   "id": "k",
+   "say": "So, your elevator's falling. Do you jump, or lie flat?",
+   "gap": 0.3
+  }
+ ],
+ "sources": [
+  "https://science.howstuffworks.com/science-vs-myth/everyday-myths/question730.htm",
+  "https://www.scienceabc.com/innovation/how-safe-are-you-in-an-elevator",
+  "https://www.mentalfloss.com/transportation/publicity-stunt-convinced-people-elevators-were-safe",
+  "https://www.guinnessworldrecords.com/news/2023/10/how-an-elevator-attendant-survived-a-1-000-ft-fall-down-the-empire-state-building-759670",
+  "https://arlweb.msha.gov/s&hinfo/paper4.htm",
+  "https://elevatorworld.com/?p=16836"
+ ]
+}
