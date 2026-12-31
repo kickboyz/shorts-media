@@ -1,0 +1,74 @@
+{
+ "title": "NASA Lost This Spaceship Over One Tiny Mix-Up",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "lines": [
+  {
+   "id": "a",
+   "say": "This spaceship died because somebody forgot to convert the units. And the people steering it felt something was wrong.",
+   "gap": 0.2
+  },
+  {
+   "id": "b",
+   "say": "It's nineteen ninety-nine. NASA's Mars Climate Orbiter has been flying for nine months.",
+   "show": "It's 1999. NASA's Mars Climate Orbiter has been flying for 9 months.",
+   "gap": 0.15
+  },
+  {
+   "id": "c",
+   "say": "On the way, little thrusters keep it steady. Each puff nudges it off course a bit, so computers on Earth add them up.",
+   "gap": 0.18
+  },
+  {
+   "id": "d",
+   "say": "But one team's software wrote those pushes in pounds. And the other team's software red them as metric.",
+   "gap": 0.15,
+   "show": "But one team's software wrote those pushes in pounds. And the other team's software read them as metric."
+  },
+  {
+   "id": "e",
+   "say": "So every push was really four and a half times stronger than NASA thought.",
+   "show": "So every push was really 4.5 times stronger than NASA thought.",
+   "gap": 0.2
+  },
+  {
+   "id": "f",
+   "say": "The navigators saw numbers that didn't match. One wrote a memo about some vague uneasiness. But it never went through the official system.",
+   "show": "The navigators saw numbers that didn't match. One wrote a memo about \"some vague uneasiness.\" But it never went through the official system.",
+   "gap": 0.2
+  },
+  {
+   "id": "g",
+   "say": "The plan was to pass a hundred and forty miles above Mars. Under fifty, it couldn't survive.",
+   "show": "The plan was to pass 140 miles above Mars. Under 50, it couldn't survive.",
+   "gap": 0.2
+  },
+  {
+   "id": "h",
+   "say": "It came in at thirty-five. The signal cut out forty-nine seconds early, and never came back.",
+   "show": "It came in at 35. The signal cut out 49 seconds early, and never came back.",
+   "gap": 0.3
+  },
+  {
+   "id": "i",
+   "say": "And here's what hurts. There was one last chance to push it higher. They talked about it. They never took it.",
+   "gap": 0.2
+  },
+  {
+   "id": "j",
+   "say": "A hundred and twenty-five million dollars, gone, and none of the checks had caught it.",
+   "show": "$125 million, gone, and none of the checks had caught it.",
+   "gap": 0.25
+  },
+  {
+   "id": "k",
+   "say": "So, settle it in one word. Metric, or imperial?",
+   "gap": 0.3
+  }
+ ],
+ "sources": [
+  "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf",
+  "https://sma.nasa.gov/docs/default-source/safety-messages/safetymessage-2009-08-01-themarsclimateorbitermishap.pdf",
+  "https://spectrum.ieee.org/why-the-mars-probe-went-off-course"
+ ]
+}
