@@ -1,0 +1,23 @@
+{
+ "title": "If the Moon Vanished Tonight, Would You Notice?",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "lines": [
+  {"id":"a","say":"If the Moon vanished tonight, you might not even notice. But the ocean would.","gap":0.2},
+  {"id":"b","say":"The Moon's gravity piles the sea into two giant bulges. As Earth spins through them, most coasts get high tide, twice a day.","gap":0.18},
+  {"id":"c","say":"Lose the Moon, and those bulges sag. Only the Sun is left pulling, and its tides are about half as big.","gap":0.2},
+  {"id":"d","say":"There's an upside. Every night would be as dark as a new moon, and the sky would be packed with stars.","gap":0.2},
+  {"id":"e","say":"But then comes the slow part. The Moon helps hold Earth's tilt steady, at about twenty-three degrees. And that tilt is why we have seasons.","show":"But then comes the slow part. The Moon helps hold Earth's tilt steady, at about 23 degrees. And that tilt is why we have seasons.","gap":0.18},
+  {"id":"f","say":"Without it, Earth would slowly wobble. One famous study said it could tip as far as eighty-five degrees, almost lying on its side. Newer ones say less, but still far more than today.","show":"Without it, Earth would slowly wobble. One famous study said it could tip as far as 85 degrees, almost lying on its side. Newer ones say less, but still far more than today.","gap":0.22},
+  {"id":"g","say":"And here's the twist. The Moon really is leaving us. Astronauts left mirrors up there, so we can bounce lasers off them, and measure it.","gap":0.15},
+  {"id":"h","say":"Every year, it drifts an inch and a half farther away. About as fast as your fingernails grow.","show":"Every year, it drifts 1.5 inches farther away. About as fast as your fingernails grow.","gap":0.25},
+  {"id":"i","say":"So, would you make that trade? No Moon, for a sky full of stars?","gap":0.3}
+ ],
+ "sources": [
+  "https://www.discovermagazine.com/what-if-the-moon-disappeared-tomorrow-40946",
+  "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html",
+  "https://ntrs.nasa.gov/citations/20140011208",
+  "https://www.jpl.nasa.gov/news/the-apollo-experiment-that-keeps-on-giving/",
+  "https://www.livescience.com/space/the-moon/will-earth-ever-lose-its-moon"
+ ]
+}
