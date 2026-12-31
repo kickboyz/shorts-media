@@ -104,11 +104,10 @@ let K={};
 // ---------- timeline
 function draw(t){reset();let sc=S,ca=cam,ov=()=>{};
  if(t<K.b0){ // a: hook
-  const st=ss(K.realized-.3,K.storm+.1,t);env(0,st);sunAt(-.75,.75);
-  const u=t/K.b0;look(cam,orb(lerp(.42,.78,u),lerp(33,46,ss(0,1,u)),lerp(3.2,5,u)),V3(0,lerp(21,27,u),0),54);
-  const lean=eo(K.knock,K.knock+.8,t)*.3+ (t>K.storm?Math.sin((t-K.storm)*7)*.012:0);T.rotation.z=-lean;T.rotation.x=0;
-  wind(t,0,ss(K.realized,K.storm+.2,t),60);doRain(t,st>.35);
-  ov=()=>{const p=pop(K.y1978-.1,t,.3)*(1-ss(K.realized-.4,K.realized-.1,t));big1('1978',430,250,{s:p});tag('THEY THOUGHT IT COULD FALL',540,560,{bg:C.hot,size:50,s:1-ss(K.realized-.4,K.realized-.1,t)})};
+  env(.8,.28);sunAt(-.6,.75);const u=t/K.b0;look(cam,orb(lerp(.62,.3,u),lerp(36,50,ss(0,1,u)),lerp(3.4,6,u)),V3(0,lerp(22,27,u),0),54);
+  const lurch=eo(0,.45,t)*.16*(1-ss(.55,1.6,t)),lean=lurch+eo(K.knock,K.knock+.7,t)*.3*(1-ss(K.told-1.1,K.told-.5,t));T.rotation.z=-lean+Math.sin(t*7)*.008;
+  wind(t,0,1,60);doRain(t,true);
+  ov=()=>{const q=ss(K.told-.35,K.told-.15,t);tag('HE THOUGHT IT COULD FALL',540,330,{bg:C.hot,size:54,s:1-q});tag('NOBODY INSIDE WAS TOLD',540,330,{bg:'#fff',c:C.ink,size:58,s:pop(K.told-.15,t,.25)})};
  }else if(t<K.c0){ // b: stilts
   env(0);sunAt(-.35,.72);const u=(t-K.b0)/(K.c0-K.b0);const d=ss(0,.42,u);
   look(cam,orb(lerp(.15,.62,ss(0,1,u)),lerp(58,31,d),lerp(26,9.5,d)),V3(lerp(0,.6,d),lerp(27,1.6,d),0),lerp(48,46,d));
@@ -117,7 +116,7 @@ function draw(t){reset();let sc=S,ca=cam,ov=()=>{};
   const q=ss(K.church-.15,K.church+.2,t);churchM.color.set('#dfe3e2').lerp(new THREE.Color(C.glow),q);
   ov=()=>{if(g>.05)ghosts.forEach((m,i)=>{if(i===0)return;const[a,b]=P2(m.position.clone().setY(TY*.55),cam);x.save();x.translate(a,b);x.scale(g,g);x.lineCap='round';for(const[l,s]of[[34,C.ink],[18,'#fff']]){x.lineWidth=l;x.strokeStyle=s;x.beginPath();x.moveTo(-34,-34);x.lineTo(34,34);x.moveTo(34,-34);x.lineTo(-34,34);x.stroke()}x.restore()});
    if(q>0){const[a,b]=P2(V3(5.2,8.0,6.4),cam);tag('CHURCH',clamp(a,170,800),b-70,{bg:C.glow,c:C.ink,s:pop(K.church-.1,t,.3),size:46})}
-   tag('59 STORIES',540,330,{s:pop(K.b0+.35,t,.3)*(1-ss(K.stilts+.6,K.stilts+.9,t)),size:58})};
+   big1('1978',430,250,{s:pop(K.y1978-.05,t,.3)*(1-ss(K.stilts-.3,K.stilts,t))})};
  }else if(t<K.d0){ // c: corner wind
   env(0,.12);sunAt(-.9,.8);const u=(t-K.c0)/(K.d0-K.c0);const ang=Math.PI/4;
   look(cam,orb(lerp(-.05,-.42,ss(0,1,u)),lerp(74,66,u),lerp(66,52,u)),V3(0,25,0),44);
@@ -164,7 +163,7 @@ function draw(t){reset();let sc=S,ca=cam,ov=()=>{};
  }else if(t<K.i0){ // h: years pass
   const u=(t-K.h0)/(K.i0-K.h0),e=ss(.02,.8,u),cyc=e*17*2;const night=ss(.2,.75,.5-.5*Math.cos(cyc*Math.PI*.35))*(u<.8?1:0)*(1-ss(.7,.8,u));env(night);sunAt(-.7+cyc*.9*(1-ss(.8,.82,u)),.75);
   look(cam,orb(lerp(.2,.95,u),62,lerp(16,24,u)),V3(0,27,0),50);const y=Math.round(lerp(1978,1995,e));ov=()=>big1(String(y),430,250,{s:.9+.1*pop(K.y1995,t,.3),c:y===1995?C.glow:'#fff'});
- }else{ // i: twist
+ }else if(t<K.j0){ // i: twist
   env(0);sunAt(-.55,.8);const u=(t-K.i0)/(K.end-K.i0);const z=ss(K.the2-.2,K.the2+1.2,t);
   look(cam,orb(lerp(lerp(.95,-.12,ss(K.i0,K.corner2,t)),.42,z),lerp(lerp(62,76,ss(K.i0,K.corner2,t)),33,z),lerp(lerp(24,50,ss(K.i0,K.corner2,t)),3.2,z)),V3(0,lerp(26,21,z),0),lerp(48,54,z));
   const a=pop(K.corner2-.1,t,.3)*(1-ss(K.the2-.4,K.the2-.1,t)),b=pop(K.werent,t,.35)*(1-ss(K.the2-.4,K.the2-.1,t));
@@ -173,11 +172,15 @@ function draw(t){reset();let sc=S,ca=cam,ov=()=>{};
   ov=()=>{big1('2019',430,250,{s:pop(K.y2019-.05,t,.3)*(1-ss(K.corner2-.35,K.corner2-.1,t))});
    tag('CORNER WIND',235,400,{bg:C.wind,s:a,size:42});tag('HEAD-ON WIND',845,400,{bg:C.hot,s:b,size:42});
    const s=pop(K.safe-.1,t,.3);if(s>0){x.save();x.translate(540,370);x.rotate(-.05);x.scale(s,s);x.fillStyle=C.ink;rr(-260,-112,520,212,18);x.fill();x.fillStyle=C.glow;x.textAlign='center';x.font='104px AB';x.font='116px AB';x.fillText('SAFE',0,2);x.fillStyle='#fff';x.font='60px AB';x.fillText('ALL ALONG?',0,70);x.restore()}};
+ }else{ // j: the question
+  const u=(t-K.j0)/(K.end-K.j0);env(ss(K.j0,K.j0+1,t));sunAt(-.55,.8);look(cam,orb(lerp(.42,.62,ss(0,1,u)),lerp(33,40,u),lerp(3.2,4.4,u)),V3(0,lerp(21,25,u),0),54);
+  ov=()=>{const p=pop(K.want-.5,t,.3);if(p>0){x.save();x.translate(540,400);x.scale(p,p);x.fillStyle='#fff';rr(-470,-140,940,260,22);x.fill();x.fillStyle=C.ink;x.textAlign='center';x.font='86px AB';x.fillText('WOULD YOU',0,-32);x.fillText('WANT TO KNOW?',0,72);x.restore()}
+   const q=pop(K.comments-.45,t,.3),q2=pop(K.comments-.25,t,.3);tag('YES',330,680,{bg:C.glow,c:C.ink,size:96,s:q});tag('NO',750,680,{bg:C.hot,size:96,s:q2})};
  }
  return{scene:sc,cam:ca,overlay:ov}}
 async function setup({at:wt,start:b,dur}){await landMap(M,{box:[-112,-45,20,64],center:[-72,38.5],k:1.25});
- K={b0:b('b'),c0:b('c'),d0:b('d'),e0:b('e'),f0:b('f'),g0:b('g'),h0:b('h'),i0:b('i'),end:dur,y1978:wt('a','1978'),realized:wt('a','realized'),storm:wt('a','storm'),knock:wt('a','knock'),stilts:wt('b','stilts'),not:wt('b','not'),because:wt('b','because'),church:wt('b','church'),hitting:wt('c','hitting'),corners:wt('c','corners'),steel:wt('d','steel'),d1:wt('d','supposed')-.1,theyd:wt('d',"they'd"),weaker:wt('d','weaker'),storme:wt('e','storm'),cut:wt('e','cut'),e1:wt('e','winds')+1.25,about:wt('e','could'),y16:wt('e','16'),f1:wt('f','covered')-.05,f2:wt('f','by')-.12,routine:wt('f','routine'),half:wt('g','half'),hurr:wt('g','hurricane'),andthen:wt('g','and'),y1995:wt('h','1995'),y2019:wt('i','2019'),corner2:wt('i','corner'),werent:wt('i',"weren't"),the2:wt('i','the',3),safe:wt('i','safe')};}
-const sound=()=>({hits:[...['b0','c0','d0','e0','e1','f0','f1','f2','g0','h0','i0'].map(k=>['whoosh',K[k]-.25,.28]),['boom',K.y1978,.6],['boom',K.knock,1],['boom',K.stilts,.5],...['not','church','corners','hurr','y1995','y2019','werent','safe','routine'].map(k=>['thud',K[k]-.03,.6]),
+ K={b0:b('b'),c0:b('c'),d0:b('d'),e0:b('e'),f0:b('f'),g0:b('g'),h0:b('h'),i0:b('i'),end:dur,j0:b('j'),y1978:wt('b','1978'),told:wt('a','told'),knock:wt('a','knock'),want:wt('j','want'),comments:wt('j','comments'),stilts:wt('b','stilts'),not:wt('b','not'),because:wt('b','because'),church:wt('b','church'),hitting:wt('c','hitting'),corners:wt('c','corners'),steel:wt('d','steel'),d1:wt('d','supposed')-.1,theyd:wt('d',"they'd"),weaker:wt('d','weaker'),storme:wt('e','storm'),cut:wt('e','cut'),e1:wt('e','winds')+1.25,about:wt('e','could'),y16:wt('e','16'),f1:wt('f','covered')-.05,f2:wt('f','by')-.12,routine:wt('f','routine'),half:wt('g','half'),hurr:wt('g','hurricane'),andthen:wt('g','and'),y1995:wt('h','1995'),y2019:wt('i','2019'),corner2:wt('i','corner'),werent:wt('i',"weren't"),the2:wt('i','the',3),safe:wt('i','safe')};}
+const sound=()=>({hits:[...['b0','c0','d0','e0','e1','f0','f1','f2','g0','h0','i0'].map(k=>['whoosh',K[k]-.25,.28]),['boom',.05,1],['whoosh',K.j0-.25,.28],['boom',K.y1978,.6],['boom',K.knock,1],['boom',K.stilts,.5],...['not','church','corners','hurr','y1995','y2019','werent','safe','routine','told','want','comments'].map(k=>['thud',K[k]-.03,.6]),
  ...[0,1,2,3,4,5,6,7].map(i=>['hit',K.theyd+.12+i*.07,.42,(i%4-1.5)*.3]),['boom',K.weaker,.7],['powerdown',K.cut,.55],...[...Array(15)].map((_,i)=>['tick',K.about-.25+i*(K.y16-K.about+.35)/16,.24]),['boom',K.y16+.35,1],['thud',K.f1+.3,1.1]],
- beds:[['wind',K.realized-.5,K.b0,.5],['wind',K.c0,K.d0,.32],['wind',K.e0,K.e1,.42],['wind',K.g0,K.h0+.4,.42],['rain',K.realized,K.b0,1],['rain',K.e0,K.e1,1],['sparks',K.d1+.1,K.theyd-.35,.32],['sparks',K.f0,K.f1,.22],['sparks',K.f1+.55,K.f2-.1,.42]],brighten:K.i0});
+ beds:[['wind',-.3,K.b0,.5],['wind',K.c0,K.d0,.32],['wind',K.e0,K.e1,.42],['wind',K.g0,K.h0+.4,.42],['rain',-.3,K.b0,1],['rain',K.e0,K.e1,1],['sparks',K.d1+.1,K.theyd-.35,.32],['sparks',K.f0,K.f1,.22],['sparks',K.f1+.55,K.f2-.1,.42]],brighten:K.i0});
 run({setup,draw,sound});
