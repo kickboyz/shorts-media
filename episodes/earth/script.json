@@ -1,0 +1,74 @@
+{
+ "title": "You Could Fall Through the Earth in 38 Minutes",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "lines": [
+  {
+   "id": "a",
+   "say": "You could fall straight through the Earth in thirty-eight minutes, and pop out the other side.",
+   "show": "You could fall straight through the Earth in 38 minutes, and pop out the other side.",
+   "gap": 0.2
+  },
+  {
+   "id": "b",
+   "say": "But you'd have to build the hole right. Drill it from pole to pole. Anywhere else, the planet's spin bounces you off the walls.",
+   "gap": 0.15
+  },
+  {
+   "id": "c",
+   "say": "And pump out the air. With air in the way, it'd take nearly two years just to reach the middle.",
+   "show": "And pump out the air. With air in the way, it'd take nearly 2 years just to reach the middle.",
+   "gap": 0.2
+  },
+  {
+   "id": "d",
+   "say": "Okay, drop in. You fall faster and faster, through hot rock, then through liquid metal.",
+   "gap": 0.15
+  },
+  {
+   "id": "e",
+   "say": "At the center, you're doing over seventeen thousand miles an hour. And you weigh nothing, because the Earth pulls you equally from every side.",
+   "show": "At the center, you're doing over 17,000 miles an hour. And you weigh nothing, because the Earth pulls you equally from every side.",
+   "gap": 0.2
+  },
+  {
+   "id": "f",
+   "say": "But you don't stop there. All that speed carries you up the far side, slower and slower.",
+   "gap": 0.12
+  },
+  {
+   "id": "f2",
+   "say": "Until you hang still, right at the edge. Grab on, or you'll fall all the way back.",
+   "gap": 0.2
+  },
+  {
+   "id": "g",
+   "say": "For almost fifty years, the textbook answer was forty-two minutes. Then a student redid the math with Earth's real, uneven layers, and got thirty-eight.",
+   "show": "For almost 50 years, the textbook answer was 42 minutes. Then a student redid the math with Earth's real, uneven layers, and got 38.",
+   "gap": 0.2
+  },
+  {
+   "id": "h",
+   "say": "So how close are we? The deepest hole we've ever drilled goes zero point two percent of the way to the middle.",
+   "show": "So how close are we? The deepest hole we've ever drilled goes 0.2% of the way to the middle.",
+   "gap": 0.2
+  },
+  {
+   "id": "i",
+   "say": "But if somebody built it... would you ride it? Yes, or no?",
+   "gap": 0.1
+  },
+  {
+   "id": "j",
+   "say": "Tell me in the comments.",
+   "gap": 0.2
+  }
+ ],
+ "sources": [
+  "https://arxiv.org/abs/1308.1342",
+  "https://www.livescience.com/50312-how-long-to-fall-through-earth.html",
+  "https://physicstoday.aip.org/news/traversing-a-hypothetical-tunnel-through-the-center-of-the-earth",
+  "https://www.gi.alaska.edu/alaska-science-forum/cannon-ball-express-0",
+  "https://earthdate.org/node/494"
+ ]
+}
