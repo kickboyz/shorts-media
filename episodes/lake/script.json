@@ -1,0 +1,71 @@
+{
+ "title": "This 10-Foot Lake Swallowed an Oil Rig",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "lines": [
+  {
+   "id": "a",
+   "say": "This lake swallowed an entire oil rig. And it was only ten feet deep.",
+   "show": "This lake swallowed an entire oil rig. And it was only 10 feet deep.",
+   "gap": 0.2
+  },
+  {
+   "id": "b",
+   "say": "Louisiana, nineteen eighty. A crew is drilling for oil when the drill gets stuck, over twelve hundred feet down.",
+   "show": "Louisiana, 1980. A crew is drilling for oil when the drill gets stuck, over 1,200 feet down.",
+   "gap": 0.15
+  },
+  {
+   "id": "c",
+   "say": "Then the rig starts to tilt. The crew gets off, and watches it vanish into water no deeper than a swimming pool.",
+   "gap": 0.2
+  },
+  {
+   "id": "d",
+   "say": "Because right under that lake was a giant salt mine, with about fifty people inside.",
+   "show": "Because right under that lake was a giant salt mine, with about 50 people inside.",
+   "gap": 0.15
+  },
+  {
+   "id": "e",
+   "say": "The drill may have punched through its roof. Water poured in. And fresh water dissolves salt, so the hole kept growing.",
+   "gap": 0.15
+  },
+  {
+   "id": "f",
+   "say": "Up top, a whirlpool a quarter mile wide pulled in a tugboat and a string of barges. In about three hours, the entire lake was gone.",
+   "show": "Up top, a whirlpool a quarter mile wide pulled in a tugboat and a string of barges. In about 3 hours, the entire lake was gone.",
+   "gap": 0.2
+  },
+  {
+   "id": "g",
+   "say": "But then, the canal that drained it started running backward. For two days, it poured in salt water from the coast.",
+   "gap": 0.15
+  },
+  {
+   "id": "h",
+   "say": "And most of the sunken barges popped back up, like corks.",
+   "gap": 0.2
+  },
+  {
+   "id": "i",
+   "say": "Everyone in the mine got out alive.",
+   "gap": 0.2
+  },
+  {
+   "id": "j",
+   "say": "But investigators never could prove what failed first. The real answer is still down there, at the bottom of this lake.",
+   "gap": 0.2
+  },
+  {
+   "id": "k",
+   "say": "So, what's your guess? The drill, or the mine? Tell me in the comments.",
+   "gap": 0.2
+  }
+ ],
+ "sources": [
+  "https://usminedisasters.miningquiz.com/saxsewell/1980_jefferson_island.pdf",
+  "https://library.louisiana.edu/node/2548",
+  "https://en.wikipedia.org/wiki/Lake_Peigneur"
+ ]
+}
