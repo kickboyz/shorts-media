@@ -80,9 +80,9 @@ def seg(ep,a,z,out):
     os.rename(tmp,out)
 def render(ep,a=None,z=None):
     N=int(json.load(open(ep+'/timing.json'))['dur']*30);a=int(float(a)*30) if a else 0;z=int(float(z)*30) if z else N;os.makedirs(ep+'/seg',exist_ok=True);[os.remove(f) for f in glob.glob(ep+'/seg/*')]
-    m=(a+z)//2;t0=time.time();P=[subprocess.Popen([sys.executable,__file__,"_seg",ep,str(p),str(q),f"{ep}/seg/{i}.mp4"]) for i,(p,q) in enumerate([(a,m),(m,z)])]
+    n=max(2,min(8,os.cpu_count() or 2));c=[a+(z-a)*i//n for i in range(n+1)];t0=time.time();P=[subprocess.Popen([sys.executable,__file__,"_seg",ep,str(c[i]),str(c[i+1]),f"{ep}/seg/{i}.mp4"]) for i in range(n)]
     if any([p.wait() for p in P]): sys.exit("render failed")
-    open(ep+'/seg/list.txt','w').write("file '0.mp4'\nfile '1.mp4'\n");ff("-f","concat","-safe",0,"-i",ep+"/seg/list.txt","-c","copy",ep+"/silent.mp4");print("rendered %d frames in %.0fs"%(z-a,time.time()-t0))
+    open(ep+'/seg/list.txt','w').write(''.join(f"file '{i}.mp4'\n" for i in range(n)));ff("-f","concat","-safe",0,"-i",ep+"/seg/list.txt","-c","copy",ep+"/silent.mp4");print("rendered %d frames in %.0fs"%(z-a,time.time()-t0))
 def sound(ep):
     import soundfile as sf
     from scipy.signal import butter,sosfilt,resample_poly
