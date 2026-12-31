@@ -1,0 +1,22 @@
+{
+ "title": "This Skyscraper Melted a Car by Accident",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "lines": [
+  {"id":"a","say":"This skyscraper melted a car, just by standing there. And its architect saw the problem coming.","gap":0.2},
+  {"id":"b","say":"London, twenty thirteen. A man parks near a new tower, nicknamed the Walkie Talkie. He comes back to warped panels, and a melted side mirror.","show":"London, 2013. A man parks near a new tower, nicknamed the Walkie Talkie. He comes back to warped panels, and a melted side mirror.","gap":0.18},
+  {"id":"c","say":"The problem was the shape. The glass curves inward, like a giant shaving mirror. So it squeezed the sunlight onto one patch of street.","gap":0.18},
+  {"id":"d","say":"For about two hours a day, that patch burned carpets and blistered shop fronts. TV crews even fried an egg in it.","show":"For about 2 hours a day, that patch burned carpets and blistered shop fronts. TV crews even fried an egg in it.","gap":0.2},
+  {"id":"e","say":"The architect said his team expected about ninety-seven degrees. It was more like a hundred and sixty.","show":"The architect said his team expected about 97 degrees. It was more like 160.","gap":0.2},
+  {"id":"f","say":"And here's the thing. His original design had sunshades, to stop exactly this. He says they were cut, to save money.","gap":0.2},
+  {"id":"g","say":"It gets stranger. Three years earlier, guests by the pool at another curved tower of his, in Las Vegas, complained about scorched hair.","gap":0.2},
+  {"id":"h","say":"In the end, the London developers paid about nine hundred and fifty pounds to fix the car. Then they paid millions, to put sunshades on.","show":"In the end, the London developers paid about £950 to fix the car. Then they paid millions, to put sunshades on.","gap":0.25},
+  {"id":"i","say":"So, who's to blame? The architect, or the people who cut the shades?","gap":0.3}
+ ],
+ "sources": [
+  "https://www.dezeen.com/2013/09/06/we-made-a-lot-of-mistakes-with-this-building-says-walkie-scorchie-architect-vinoly/",
+  "https://www.rnz.co.nz/news/world/218599/skyscraper-melts-jaguar-car-parts",
+  "https://www.architecturalrecord.com/articles/3265-the-walkie-scorchie-cools-off",
+  "https://www.thegazette.com/?p=266379"
+ ]
+}
