@@ -1,0 +1,39 @@
+<!doctype html><meta charset=utf8><link rel=icon href="data:,"><body style="margin:0;background:#000"><canvas id=o></canvas>
+<style>@font-face{font-family:AB;src:url(/fonts/archivoblack.ttf)}@font-face{font-family:DM;src:url(/fonts/dmsans.ttf);font-weight:100 1000}</style>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js","rb":"/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js"}}</script>
+<script type=module>
+import * as T from 'three';import {RoundedBoxGeometry} from 'rb';
+const INK='#0c1a2a',HOT='#ff4f1a',AMB='#ffc046';
+const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+function base(W,H,bg){const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H,false);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.12;const s=new T.Scene();s.background=bg;return{r,s}}
+// a cube of n^3 white blocks bursting from an orange core. burst = how far pieces fly, dir = kick direction
+function cube(s,{n=3,size=1,burst=.6,kick=V(1,.35,.2),seed=11,pos=V(0,0,0),open=1,skip=[]}){const r=rng(seed),g=new T.Group(),geo=new RoundedBoxGeometry(size*.96,size*.96,size*.96,4,size*.07),W=new T.MeshStandardMaterial({color:'#f3f5f5',roughness:.62}),O=new T.MeshStandardMaterial({color:HOT,emissive:HOT,emissiveIntensity:.75,roughness:.45});
+ const k=(n-1)/2,D=kick.clone().normalize();for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let l=0;l<n;l++){const p=V(i-k,j-k,l-k),core=!i&0||(p.length()<.1);if(skip.includes(`${i}${j}${l}`))continue;const m=new T.Mesh(geo,core?O:W);if(core)m.scale.setScalar(1.22);
+  const along=Math.max(0,p.dot(D)+.35),f=core?0:burst*(.16+Math.pow(along,1.5)*.8)*(0.75+r()*.6)*open,d=p.clone().normalize().addScaledVector(D,.55).normalize();
+  m.position.copy(p).multiplyScalar(size).addScaledVector(d,f*size);const a=core?0:f*.75;m.rotation.set((r()-.5)*a*2,(r()-.5)*a*2,(r()-.5)*a*2);m.castShadow=true;m.receiveShadow=!core;g.add(m)}
+ const L=new T.PointLight(HOT,26*size*size,size*7,1.7);g.add(L);g.position.copy(pos);s.add(g);return g}
+function lights(s,span){s.add(new T.HemisphereLight('#dfeaf2','#1b3047',1.15));const d=new T.DirectionalLight('#fff3e0',3.1);d.position.set(-6,11,9);d.castShadow=true;d.shadow.mapSize.set(4096,4096);d.shadow.bias=-.0004;d.shadow.normalBias=.02;Object.assign(d.shadow.camera,{left:-span,right:span,top:span,bottom:-span,near:1,far:60});s.add(d);const b=new T.DirectionalLight('#7fb4d6',1.1);b.position.set(8,3,-8);s.add(b)}
+const out=document.getElementById('o'),x=out.getContext('2d');
+window.icon=async(N=1600,opt={})=>{out.width=out.height=N;const c=document.createElement('canvas');c.width=c.height=512;const q=c.getContext('2d'),g=q.createRadialGradient(256,230,20,256,256,330);g.addColorStop(0,'#27496a');g.addColorStop(1,INK);q.fillStyle=g;q.fillRect(0,0,512,512);const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;
+ const{r,s}=base(N,N,tx);lights(s,6);const g3=cube(s,{n:3,size:1,burst:opt.burst??.75,kick:V(1,.7,.55),seed:opt.seed??11,skip:opt.skip??['112','212','122','222']});g3.position.set(opt.x??-.2,opt.y??-.2,0);const cam=new T.PerspectiveCamera(30,1,.1,100);cam.position.set(4.6,4.3,opt.d??9.9);cam.lookAt(0,0,0);r.render(s,cam);x.drawImage(r.domElement,0,0);r.dispose();r.forceContextLoss()};
+window.banner=async(name='KICK IT APART',tag='How it works. What went wrong. What if?')=>{const W=2560,H=1440;out.width=W;out.height=H;await Promise.all([document.fonts.load('80px AB'),document.fonts.load('700 40px DM')]);
+ const c=document.createElement('canvas');c.width=1280;c.height=720;const q=c.getContext('2d'),g=q.createRadialGradient(850,350,30,640,360,820);g.addColorStop(0,'#24465f');g.addColorStop(.55,'#122a3f');g.addColorStop(1,'#0a1626');q.fillStyle=g;q.fillRect(0,0,1280,720);const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;
+ const{r,s}=base(W,H,tx);lights(s,16);const u=1/100; // 100 px = 1 unit at z=0
+ const cam=new T.OrthographicCamera(-W/2*u,W/2*u,H/2*u,-H/2*u,.1,100);cam.position.set(6,5.2,14);cam.lookAt(0,0,0);
+ const right=V(1,0,0).applyQuaternion(cam.quaternion),up=V(0,1,0).applyQuaternion(cam.quaternion),at=(px,py,z=0)=>right.clone().multiplyScalar((px-W/2)*u).add(up.clone().multiplyScalar(-(py-H/2)*u)).add(V(0,0,z));
+ cube(s,{n:3,size:.72,burst:.8,kick:V(1,.5,.35),seed:11,pos:at(1660,728),skip:['112','212','122','222']});
+ const R=rng(23),geo=new RoundedBoxGeometry(1,1,1,4,.07),M=new T.MeshStandardMaterial({color:'#eef1f1',roughness:.62}),O=new T.MeshStandardMaterial({color:HOT,emissive:HOT,emissiveIntensity:.35,roughness:.5});
+ const put=(px,py,z,k,hot)=>{const m=new T.Mesh(geo,hot?O:M);m.position.copy(at(px,py,z));m.scale.setScalar(k);m.rotation.set(R()*6,R()*6,R()*6);m.castShadow=m.receiveShadow=true;s.add(m)};
+ // flying pieces: to the right in the desktop strip, then a wide scatter above and below for TVs
+ [[2075,640,.62],[2130,830,.5],[2235,705,.74],[2340,860,.46],[2395,620,.56],[2500,760,.68],[2010,880,.3],[2290,590,.26],[2445,900,.3],[2180,560,.34]].forEach(([a,b,k],i)=>put(a,b,0,k,i===4));
+ [[60,640,.4],[150,820,.58],[270,690,.34],[340,880,.3],[420,600,.26]].forEach(([a,b,k],i)=>put(a,b,0,k,i===2));
+ const done=[];for(let i=0,tries=0;i<44&&tries<4000;tries++){const a=40+R()*(W-80),b=R()<.5?40+R()*370:H-40-R()*370,k=.16+R()*R()*.95,q=k*95;if(done.some(d=>Math.hypot(d[0]-a,d[1]-b)<d[2]+q+14)||(b<508?b+q>490:b-q<950))continue;done.push([a,b,q]);put(a,b,-2,k,R()<.1);i++}
+ r.render(s,cam);x.drawImage(r.domElement,0,0);r.dispose();r.forceContextLoss();
+ // name, left inside the phone-safe area (x 507..2053, y 508..932)
+ let fs=230;const ws=name.split(' ');let lines=name.length>9?[ws.slice(0,-1).join(' '),ws[ws.length-1]]:[name];x.font=`${fs}px AB`;const mw=Math.max(...lines.map(l=>x.measureText(l).width));fs=Math.min(172,fs*860/mw);x.font=`${fs}px AB`;x.textBaseline='alphabetic';x.textAlign='left';
+ const lh=fs*.93,cap=fs*.7,tot=cap+lh*(lines.length-1)+70,y0=720-tot/2+cap;x.shadowColor='rgba(4,12,22,.55)';x.shadowBlur=26;x.shadowOffsetY=8;
+ lines.forEach((l,i)=>{x.fillStyle=i===lines.length-1&&lines.length>1?HOT:'#fff';x.fillText(l,545,y0+i*lh)});
+ x.shadowBlur=12;x.shadowOffsetY=3;x.font=`700 42px DM`;x.fillStyle='#dbe7ee';x.fillText(tag,551,y0+(lines.length-1)*lh+70)};
+window.png=()=>out.toDataURL('image/png').split(',')[1];window.ready=1;
+</script>
