@@ -1,18 +1,18 @@
 {
- "title": "The Skyscraper They Secretly Fixed at Night",
+ "title": "Nobody Inside This Skyscraper Was Told",
  "voice": "am_michael",
  "speed": 1.12,
  "lines": [
   {
    "id": "a",
-   "say": "In nineteen seventy-eight, this New York skyscraper was full of office workers when its own engineer realized a storm might knock it down.",
-   "show": "In 1978, this New York skyscraper was full of office workers when its own engineer realized a storm might knock it down.",
-   "gap": 0.18
+   "say": "The engineer behind this skyscraper believed a storm could knock it down. And the people inside were never told.",
+   "gap": 0.2
   },
   {
    "id": "b",
-   "say": "Citicorp Center stands on giant stilts. But they're in the middle of each side, not at the corners, because a church sits under one of them.",
-   "gap": 0.15
+   "say": "It's nineteen seventy-eight, in New York. Citicorp Center stands on giant stilts. But they're in the middle of each side, not at the corners, because a church sits under one of them.",
+   "gap": 0.15,
+   "show": "It's 1978, in New York. Citicorp Center stands on giant stilts. But they're in the middle of each side, not at the corners, because a church sits under one of them."
   },
   {
    "id": "c",
@@ -51,6 +51,11 @@
    "id": "i",
    "say": "But here's the twist. In twenty nineteen, government scientists ran the numbers again. Corner winds weren't the bigger threat. The tower may have been safe all along.",
    "show": "But here's the twist. In 2019, government scientists ran the numbers again. Corner winds weren't the bigger threat. The tower may have been safe all along.",
+   "gap": 0.35
+  },
+  {
+   "id": "j",
+   "say": "So, if you worked there, would you want to know? Tell me in the comments.",
    "gap": 0.2
   }
  ]
