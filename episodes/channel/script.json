@@ -1,0 +1,24 @@
+{
+ "title": "They Buried a Giant Machine Under the Sea",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "lines": [
+  {"id":"a","say":"There's a giant machine buried under the sea, right now. And they left it there on purpose.","gap":0.2},
+  {"id":"b","say":"In nineteen eighty-eight, England and France started digging toward each other. Twenty-four miles apart, under the English Channel.","show":"In 1988, England and France started digging toward each other. 24 miles apart, under the English Channel.","gap":0.18},
+  {"id":"c","say":"Their digging machines were as long as two football fields, chewing through soft chalk, about a hundred and fifty feet below the seabed.","show":"Their digging machines were as long as 2 football fields, chewing through soft chalk, about 150 feet below the seabed.","gap":0.2},
+  {"id":"d","say":"The scary part? They had to meet in the middle, without seeing each other. If they missed, that's two tunnels to nowhere.","show":"The scary part? They had to meet in the middle, without seeing each other. If they missed, that's 2 tunnels to nowhere.","gap":0.2},
+  {"id":"e","say":"In nineteen ninety, they stopped about a hundred yards apart, and the British side pushed a thin drill through. They were off by just fourteen inches.","show":"In 1990, they stopped about 100 yards apart, and the British side pushed a thin drill through. They were off by just 14 inches.","gap":0.2},
+  {"id":"f","say":"But now two giants sat nose to nose, in a tunnel with one way through. So the British machine turned off the path, dug its own grave, and got sealed in concrete.","gap":0.2},
+  {"id":"g","say":"The French one was taken apart. And the last bit was dug by hand.","gap":0.25},
+  {"id":"h","say":"Years later, another of the machines went on eBay. The winner bid thirty-nine thousand, nine hundred and ninety-nine pounds.","show":"Years later, another of the machines went on eBay. The winner bid £39,999.","gap":0.15},
+  {"id":"i","say":"Then he got the shipping quote. Four hundred and sixty thousand dollars. He backed out, and it was sold for scrap.","show":"Then he got the shipping quote. $460,000. He backed out, and it was sold for scrap.","gap":0.25},
+  {"id":"j","say":"So, was that right? Save it, or scrap it?","gap":0.3}
+ ],
+ "sources": [
+  "https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/the-channel-tunnel",
+  "https://batisseurs-tunnel.com/?p=3845",
+  "https://illumin.usc.edu/?p=2753",
+  "https://www.pbs.org/wgbh/buildingbig/wonder/structure/channel.html",
+  "https://tunnelsandtunnelling.com/?p=5147"
+ ]
+}
