@@ -1,0 +1,355 @@
+{
+"title": "Why Your Plane Still Has an Ashtray (and 9 Other Secrets)",
+"wide": true,
+"speed": 1.05,
+"tail": 5.5,
+"lines": [
+{
+"id": "a1",
+"say": "Your plane has an ashtray. And by law, it has to.",
+"gap": 0.24
+},
+{
+"id": "a2",
+"say": "Smoking on board was banned decades ago. The ashtray stayed. And it's only one of ten strange things on your flight that almost nobody can explain.",
+"gap": 0.24
+},
+{
+"id": "a3",
+"say": "A black triangle on the wall. A hole drilled in your window. A can above your head that gets as hot as an oven.",
+"gap": 0.24
+},
+{
+"id": "a4",
+"say": "Every one of them is there for a reason. And when we get to number one, you'll see that all ten share the same reason.",
+"gap": 0.55
+},
+{
+"id": "b1",
+"say": "Number ten. The ashtray.",
+"gap": 0.44999999999999996
+},
+{
+"id": "b2",
+"say": "It's on or near the bathroom door. And the American rule that puts it there says so plainly: it doesn't matter whether smoking is allowed on the plane. The ashtray goes in anyway.",
+"gap": 0.24
+},
+{
+"id": "b3",
+"say": "Because someday, somebody is going to light up. And then they're going to panic, and look for a place to hide it.",
+"gap": 0.24
+},
+{
+"id": "b4",
+"say": "The worst place is right in front of them. A trash bin, full of dry paper towels.",
+"gap": 0.24
+},
+{
+"id": "b5",
+"say": "So the plane gives them a better one. The ashtray isn't permission. It's a backup plan for somebody else's bad decision.",
+"gap": 0.55
+},
+{
+"id": "c1",
+"say": "Number nine. The black triangle.",
+"gap": 0.44999999999999996
+},
+{
+"id": "c2",
+"say": "Look at the wall, just above the windows. On many planes there are four small triangles, two on each side.",
+"gap": 0.24
+},
+{
+"id": "c3",
+"say": "They mark the windows with the best view of the wing. So if the crew needs to check for ice, or a stuck flap, nobody has to guess where to look.",
+"gap": 0.24
+},
+{
+"id": "c4",
+"say": "And if you're sitting there, you might spot something else. On some planes, there are little yellow hooks on top of the wing.",
+"gap": 0.24
+},
+{
+"id": "c5",
+"say": "If a plane ever has to land on water, people climb out onto that wing. And wet metal is slippery. So the crew can run a rope through the hooks, and give everyone something to hold.",
+"gap": 0.55
+},
+{
+"id": "d1",
+"say": "Number eight. The lights go down.",
+"gap": 0.44999999999999996
+},
+{
+"id": "d2",
+"say": "At night, right before takeoff and landing, the cabin goes dark. And no, it's not so you can nap.",
+"gap": 0.24
+},
+{
+"id": "d3",
+"say": "Your eyes need several minutes to get used to the dark. If the power failed in a bright cabin, you'd see almost nothing, right when you needed to find the door.",
+"gap": 0.24
+},
+{
+"id": "d4",
+"say": "So the crew gets your eyes ready early. It's the same reason they ask you to open the window shade. If there's fire outside, somebody needs to see it.",
+"gap": 0.24
+},
+{
+"id": "d5",
+"say": "And every second counts. Before a big airliner can carry passengers, its maker has to show that a full plane can empty in ninety seconds. In the dark. Using only half the exits.",
+"show": "And every second counts. Before a big airliner can carry passengers, its maker has to show that a full plane can empty in 90 seconds. In the dark. Using only half the exits.",
+"gap": 0.55
+},
+{
+"id": "e1",
+"say": "Number seven. The tires that let go.",
+"gap": 0.44999999999999996
+},
+{
+"id": "e2",
+"say": "An airliner's tires are pumped up to around two hundred pounds per square inch. That's about six times what's in your car.",
+"show": "An airliner's tires are pumped up to around 200 pounds per square inch. That's about 6 times what's in your car.",
+"gap": 0.24
+},
+{
+"id": "e3",
+"say": "Now picture a pilot slamming on the brakes, at takeoff speed, with a full plane. The brakes glow. The heat soaks into the wheels. And the pressure in those tires climbs.",
+"gap": 0.24
+},
+{
+"id": "e4",
+"say": "A tire like that doesn't just pop. It can explode.",
+"gap": 0.24
+},
+{
+"id": "e5",
+"say": "So hidden inside the wheel are small plugs that are made to melt. When things get too hot, the plugs give up first, and the tire goes flat, quietly, all by itself.",
+"gap": 0.24
+},
+{
+"id": "e5b",
+"say": "The tires are filled with nitrogen, too, instead of plain air. Because the oxygen in air could help feed a fire.",
+"gap": 0.24
+},
+{
+"id": "e6",
+"say": "The weakest part of the wheel is the safety feature.",
+"gap": 0.55
+},
+{
+"id": "f1",
+"say": "Number six. The wings bend.",
+"gap": 0.44999999999999996
+},
+{
+"id": "f2",
+"say": "If you've ever watched a wing bounce in rough air and felt your stomach drop, you should know what they did to that design before you got on.",
+"gap": 0.24
+},
+{
+"id": "f3",
+"say": "They put a plane in a building, hook up the wings, and pull. The rule is one and a half times the worst load that plane should ever see in its life. And it has to hold for three seconds.",
+"show": "They put a plane in a building, hook up the wings, and pull. The rule is one and a half times the worst load that plane should ever see in its life. And it has to hold for 3 seconds.",
+"gap": 0.24
+},
+{
+"id": "f4",
+"say": "When Boeing did it to the seven eighty seven, the wings bent up by about twenty five feet. That's about as tall as a two story house.",
+"show": "When Boeing did it to the 787, the wings bent up by about 25 feet. That's about as tall as a two-story house.",
+"gap": 0.24
+},
+{
+"id": "f5",
+"say": "They held. So that little wobble outside your window? That design has been through far worse.",
+"gap": 0.55
+},
+{
+"id": "g1",
+"say": "Number five. The can above your head.",
+"gap": 0.44999999999999996
+},
+{
+"id": "g2",
+"say": "You've seen the safety talk. If the cabin loses pressure, the masks drop. But here's what they don't tell you. On many planes, there's no oxygen tank up there.",
+"gap": 0.24
+},
+{
+"id": "g3",
+"say": "There's a can full of chemicals. And it hasn't made any oxygen yet. It's waiting for you to pull.",
+"gap": 0.24
+},
+{
+"id": "g4",
+"say": "That tug sets off a tiny spark. The chemicals start to react, and what comes out is oxygen. It can get hotter than two hundred and fifty degrees Celsius. That's an oven, on full, above row twelve.",
+"show": "That tug sets off a tiny spark. The chemicals start to react, and what comes out is oxygen. It can get hotter than 250 degrees Celsius. That's an oven, on full, above row 12.",
+"gap": 0.24
+},
+{
+"id": "g5",
+"say": "You might even smell burning. That's normal.",
+"gap": 0.24
+},
+{
+"id": "g6",
+"say": "And once it starts, nobody can turn it off. It runs for about twelve to twenty minutes, and then it's done.",
+"show": "And once it starts, nobody can turn it off. It runs for about 12 to 20 minutes, and then it's done.",
+"gap": 0.24
+},
+{
+"id": "g7",
+"say": "That sounds terrifying, until you look at what the pilots are doing. They're already diving to ten thousand feet, where you can breathe without it.",
+"show": "That sounds terrifying, until you look at what the pilots are doing. They're already diving to 10,000 feet, where you can breathe without it.",
+"gap": 0.6
+},
+{
+"id": "h0",
+"say": "That's five down. And from here, they get stranger.",
+"gap": 0.5
+},
+{
+"id": "h1",
+"say": "Number four. The lightning.",
+"gap": 0.44999999999999996
+},
+{
+"id": "h2",
+"say": "Your plane isn't dodging lightning. On average, every airliner gets hit at least once a year. And often, the plane sets it off, just by flying through a charged cloud.",
+"gap": 0.24
+},
+{
+"id": "h3",
+"say": "A bolt can carry up to two hundred thousand amps. It usually grabs the nose or a wingtip, runs along the outside skin, and jumps off somewhere else, like the tail.",
+"show": "A bolt can carry up to 200,000 amps. It usually grabs the nose or a wingtip, runs along the outside skin, and jumps off somewhere else, like the tail.",
+"gap": 0.24
+},
+{
+"id": "h4",
+"say": "You're sitting inside. And it goes around you.",
+"gap": 0.24
+},
+{
+"id": "h5",
+"say": "That works because metal skin carries electricity so well. Some newer jets have bodies made mostly of carbon fiber, which doesn't. So their builders put a thin layer of metal back in. Just for this.",
+"gap": 0.55
+},
+{
+"id": "i1",
+"say": "Number three. The door nobody can open.",
+"gap": 0.44999999999999996
+},
+{
+"id": "i2",
+"say": "Every so often, a passenger tries to open the door in mid air. Up at cruising height, they can't. And the lock isn't the main reason.",
+"gap": 0.24
+},
+{
+"id": "i3",
+"say": "The cabin is pumped up like a balloon. The air inside pushes out with about eight pounds on every square inch. And a door has a lot of square inches.",
+"show": "The cabin is pumped up like a balloon. The air inside pushes out with about 8 pounds on every square inch. And a door has a lot of square inches.",
+"gap": 0.24
+},
+{
+"id": "i4",
+"say": "Add it all up, and that's more than twenty four thousand pounds. It's like parking six cars on the door.",
+"show": "Add it all up, and that's more than 24,000 pounds. It's like parking 6 cars on the door.",
+"gap": 0.24
+},
+{
+"id": "i5",
+"say": "And most airliner doors work like a bathtub plug. They're a bit bigger than the hole. So the harder the air pushes, the tighter they seal. To open one, you'd have to pull it in, against all of that.",
+"gap": 0.24
+},
+{
+"id": "i5b",
+"say": "Even much lower down, where the push is only two pounds per square inch, one airline pilot says it's more than anybody could move.",
+"show": "Even much lower down, where the push is only 2 pounds per square inch, one airline pilot says it's more than anybody could move.",
+"gap": 0.24
+},
+{
+"id": "i6",
+"say": "Back on the ground, the pressure is gone. And one person can open it by hand.",
+"gap": 0.55
+},
+{
+"id": "j1",
+"say": "Number two. The engine they break on purpose.",
+"gap": 0.44999999999999996
+},
+{
+"id": "j2",
+"say": "The big fan at the front of a jet engine spins so fast that if one blade came loose, it would leave like a cannonball.",
+"gap": 0.24
+},
+{
+"id": "j3",
+"say": "So before a new engine can carry anybody, its maker has to run it at full speed, and let a blade go. On purpose.",
+"gap": 0.24
+},
+{
+"id": "j4",
+"say": "The ring around the fan has to catch it. And the engine, now shaking itself to pieces, has to hang on for at least fifteen seconds. No fire. And it can't rip itself off the wing.",
+"show": "The ring around the fan has to catch it. And the engine, now shaking itself to pieces, has to hang on for at least 15 seconds. No fire. And it can't rip itself off the wing.",
+"gap": 0.24
+},
+{
+"id": "j5",
+"say": "It isn't perfect. Pieces have gotten out on real flights, and that led to tougher inspections. But the plan starts from one idea. Someday, a blade will break.",
+"gap": 0.55
+},
+{
+"id": "k1",
+"say": "And number one. The hole in your window.",
+"gap": 0.44999999999999996
+},
+{
+"id": "k2",
+"say": "Lean in, and you'll see it. A tiny hole, near the bottom. Somebody drilled it there on purpose.",
+"gap": 0.24
+},
+{
+"id": "k3",
+"say": "Because your window is really three windows. The one you can touch is just a scratch cover. Behind it are two strong panes. And the outside one does all the work.",
+"gap": 0.24
+},
+{
+"id": "k4",
+"say": "That's what the hole is for. It lets cabin air slip past the middle pane, so the middle pane carries nothing. It just sits there. Fresh. Waiting.",
+"gap": 0.24
+},
+{
+"id": "k5",
+"say": "If the outside pane ever cracks, the middle one takes over. It's built to hold the whole load, with room to spare.",
+"gap": 0.24
+},
+{
+"id": "k6",
+"say": "So that little hole is not a weakness. It's what keeps your backup, a backup.",
+"gap": 0.7
+},
+{
+"id": "m1",
+"say": "And that's the thing all ten have in common.",
+"gap": 0.24
+},
+{
+"id": "m2",
+"say": "What if somebody lights a cigarette? What if the lights go out? What if the brakes overheat? What if the air runs out? What if a blade breaks? What if the window cracks?",
+"gap": 0.24
+},
+{
+"id": "m3",
+"say": "Nobody who built your plane was counting on everything going right. They sat down, imagined everything going wrong, and got there first.",
+"gap": 0.24
+},
+{
+"id": "m4",
+"say": "That's why the strangest things on your plane are the ones you'll probably never need.",
+"gap": 0.55
+},
+{
+"id": "m5",
+"say": "So, which one had you never noticed? Drop the number in the comments. And next time you fly, go find the ashtray.",
+"gap": 0.24
+}
+]
+}
