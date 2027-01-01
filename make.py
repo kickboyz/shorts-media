@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Usage (from the kit root):
+"""The studio kit without its listening test, which runs before a video gets here.
+Usage (from the kit root):
   make.py voice  EP            narration + word timings from EP/script.json
   make.py stills EP t1 t2 ...  frames at those seconds -> EP/sheet.jpg (look at it!)
-  make.py render EP [from to]  render frames (2 workers) -> EP/silent.mp4
+  make.py render EP [from to]  render frames, all cores -> EP/silent.mp4. A stopped render picks up where it was
+  make.py patch EP from to     after a small edit: redraw only the pieces touching those seconds
   make.py finish EP NAME.mp4   sound + join + checks -> EP/NAME.mp4
 EP is a folder such as episodes/bridge holding script.json and episode.js."""
 import sys,os,json,re,time,base64,subprocess,threading,functools,http.server,glob
@@ -17,10 +19,11 @@ def serve(ep):
             return ROOT+p
         def log_message(s,*a): pass
     h=http.server.ThreadingHTTPServer(('127.0.0.1',0),H);threading.Thread(target=h.serve_forever,daemon=True).start();return h.server_port
-def browser(p,port):
+def wide(ep): return bool(json.load(open(ep+'/script.json')).get('wide'))
+def browser(p,port,w=False):
     b=p.chromium.launch(channel="chrome",args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"])
-    pg=b.new_page(viewport={"width":1080,"height":1920});log=[]
-    pg.on("console",lambda m:log.append(m.text));pg.on("pageerror",lambda e:log.append(str(e)));pg.goto(f"http://127.0.0.1:{port}/")
+    pg=b.new_page(viewport={"width":1920 if w else 1080,"height":1080 if w else 1920});log=[]
+    pg.on("console",lambda m:log.append(m.text));pg.on("pageerror",lambda e:log.append(str(e)));pg.goto(f"http://127.0.0.1:{port}/"+("?wide=1" if w else ""))
     for _ in range(300):
         if pg.evaluate("window.ready||window.err") or any('Error' in l for l in log): break
         time.sleep(.2)
@@ -58,36 +61,53 @@ def voice(ep):
             for y in ww: pts.append((X,X+y*kk));X+=y*kk
             s0=r[1];w0=j+1
         cues[L['id']]=[round(t,3),round(t+d,3)];words_out+=[[z,round(t+p,3),round(t+q2,3),L['id']] for z,(p,q2) in zip(W,pts)];trk.append((t,a));t+=d+L.get('gap',.17)
-    t+=.7;json.dump({"dur":round(t,3),"cues":cues,"words":words_out},open(ep+"/timing.json","w"));m=np.zeros(int(t*sr)+sr)
+    t+=S.get('tail',.7);json.dump({"dur":round(t,3),"cues":cues,"words":words_out},open(ep+"/timing.json","w"));m=np.zeros(int(t*sr)+sr)
     for s,a in trk: n=int(s*sr);m[n:n+len(a)]+=a
     sf.write(ep+"/narration.wav",m[:int(t*sr)],sr);print("duration %.1fs"%t);print(' '.join(f"{w[0]}@{w[1]:.2f}[{w[3]}]" for w in words_out))
 def stills(ep,ts):
     from playwright.sync_api import sync_playwright
     port=serve(ep);os.makedirs(ep+'/stills',exist_ok=True);[os.remove(f) for f in glob.glob(ep+'/stills/*')]
     with sync_playwright() as p:
-        b,pg=browser(p,port)
+        b,pg=browser(p,port,wide(ep))
         for s in ts: open(f"{ep}/stills/{float(s):06.2f}.jpg","wb").write(base64.b64decode(pg.evaluate(f"shot({float(s)})")))
         b.close()
-    n=len(ts);c=min(6,n);ff("-pattern_type","glob","-i",ep+"/stills/*.jpg","-vf",f"scale=340:-1,tile={c}x{-(-n//c)}","-frames:v",1,ep+"/sheet.jpg");print(ep+"/sheet.jpg")
-def seg(ep,a,z,out):
+    n=len(ts);c=min(4 if wide(ep) else 6,n);ff("-pattern_type","glob","-i",ep+"/stills/*.jpg","-vf",f"scale={480 if wide(ep) else 340}:-1,tile={c}x{-(-n//c)}","-frames:v",1,ep+"/sheet.jpg");print(ep+"/sheet.jpg")
+def seg(ep,i,n):
+    """worker i of n: draws its share of the pieces listed in seg/plan.json and skips the ones already there"""
     from playwright.sync_api import sync_playwright
-    port=serve(ep);tmp=out.replace('.mp4','.tmp.mp4')
+    todo=[q for j,q in enumerate(json.load(open(ep+'/seg/plan.json'))['pieces']) if j%n==i and not os.path.exists(q[2])]
+    if not todo: return
     with sync_playwright() as p:
-        b,pg=browser(p,port);f=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","image2pipe","-c:v","mjpeg","-framerate","30","-i","-","-vf","format=yuv420p","-c:v","libx264","-crf","20","-preset","veryfast","-pix_fmt","yuv420p","-g","30","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709",tmp],stdin=subprocess.PIPE)
-        for i in range(a,z): f.stdin.write(base64.b64decode(pg.evaluate(f"shot({i/30})")))
-        f.stdin.close();b.close()
-        if f.wait(): sys.exit("ffmpeg failed")
-    os.rename(tmp,out)
-def render(ep,a=None,z=None):
-    N=int(json.load(open(ep+'/timing.json'))['dur']*30);a=int(float(a)*30) if a else 0;z=int(float(z)*30) if z else N;os.makedirs(ep+'/seg',exist_ok=True);[os.remove(f) for f in glob.glob(ep+'/seg/*')]
-    n=max(2,min(8,os.cpu_count() or 2));c=[a+(z-a)*i//n for i in range(n+1)];t0=time.time();P=[subprocess.Popen([sys.executable,__file__,"_seg",ep,str(c[i]),str(c[i+1]),f"{ep}/seg/{i}.mp4"]) for i in range(n)]
+        b,pg=browser(p,serve(ep),wide(ep))
+        for a,z,out in todo:
+            tmp=out.replace('.mp4','.tmp.mp4');f=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","image2pipe","-c:v","mjpeg","-framerate","30","-i","-","-vf","format=yuv420p","-c:v","libx264","-crf","21" if wide(ep) else "20","-preset","veryfast","-pix_fmt","yuv420p","-g","60","-r","30",tmp],stdin=subprocess.PIPE)
+            for k in range(a,z): f.stdin.write(base64.b64decode(pg.evaluate(f"shot({k/30})")))
+            f.stdin.close()
+            if f.wait(): sys.exit("ffmpeg failed")
+            os.rename(tmp,out);print(f"{out} done",flush=True)
+        b.close()
+def render(ep,a=None,z=None,keep=False):
+    """Pieces of 20 s. A stopped render picks up where it was, as long as nothing it draws from has changed. keep=True (patch) redraws only the pieces touching a..z."""
+    import hashlib
+    N=int(json.load(open(ep+'/timing.json'))['dur']*30);part=a is not None and not keep;A=int(float(a)*30) if a else 0;Z=int(float(z)*30) if z else N;os.makedirs(ep+'/seg',exist_ok=True)
+    n=max(2,min(8,os.cpu_count() or 2));lo,hi=(A,Z) if part else (0,N);step=600 if hi-lo>600*n else -(-(hi-lo)//n)
+    pieces=[[k,min(k+step,hi),f"{ep}/seg/{k:06d}.mp4"] for k in range(lo,hi,step)]
+    fp=hashlib.sha256(b''.join(open(f,'rb').read() for f in(ep+'/episode.js',ep+'/timing.json',ROOT+'/kit/lib.js'))+str(pieces).encode()).hexdigest()
+    try: old=json.load(open(ep+'/seg/plan.json'))
+    except Exception: old={}
+    if keep and old.get('pieces')==pieces:
+        for k,e,f in pieces:
+            if k<Z and e>A and os.path.exists(f): os.remove(f)
+    elif old.get('fp')!=fp: [os.remove(f) for f in glob.glob(ep+'/seg/*.mp4')]
+    json.dump({"fp":fp,"pieces":pieces},open(ep+'/seg/plan.json','w'));t0=time.time();P=[subprocess.Popen([sys.executable,__file__,"_seg",ep,str(i),str(n)]) for i in range(n)]
     if any([p.wait() for p in P]): sys.exit("render failed")
-    open(ep+'/seg/list.txt','w').write(''.join(f"file '{i}.mp4'\n" for i in range(n)));ff("-f","concat","-safe",0,"-i",ep+"/seg/list.txt","-c","copy",ep+"/silent.mp4");print("rendered %d frames in %.0fs"%(z-a,time.time()-t0))
+    open(ep+'/seg/list.txt','w').write(''.join(f"file '{os.path.basename(q[2])}'\n" for q in pieces));ff("-f","concat","-safe",0,"-i",ep+"/seg/list.txt","-c","copy",ep+"/silent.mp4");print("rendered %d frames in %.0fs"%(hi-lo,time.time()-t0))
 def sound(ep):
     import soundfile as sf
     from scipy.signal import butter,sosfilt,resample_poly
+    from scipy.ndimage import uniform_filter1d
     from playwright.sync_api import sync_playwright
-    with sync_playwright() as p: b,pg=browser(p,serve(ep));Q=pg.evaluate("SOUND");b.close()
+    with sync_playwright() as p: b,pg=browser(p,serve(ep),wide(ep));Q=pg.evaluate("SOUND");b.close()
     D=json.load(open(ep+'/timing.json'))['dur'];N=int(D*SR);T=np.arange(N)/SR;rg=np.random.default_rng(3);n,sr=sf.read(ep+'/narration.wav');v=resample_poly(n,2,1);v=np.pad(v,(0,max(0,N-len(v))))[:N];v=v/np.abs(v).max()*.9
     bp=lambda x,a,b:sosfilt(butter(2,[a,b],'band',fs=SR,output='sos'),x);lp=lambda x,a:sosfilt(butter(2,a,'low',fs=SR,output='sos'),x);noise=rg.standard_normal
     env=lambda a,b,fi=.3,fo=.4:np.clip(np.minimum((T-a)/fi,(b-T)/fo),0,1);X=np.zeros((2,N));tm=lambda d:np.arange(int(d*SR))/SR
@@ -102,26 +122,29 @@ def sound(ep):
         for c in(0,1): X[c]+=BD[b[0]](c)*env(b[1],b[2])*b[3]
     pl=lambda f,d=.5:(lambda t:(np.sin(2*np.pi*f*t)+.35*np.sin(4*np.pi*f*t)*np.exp(-t*6))*np.exp(-t*7)*np.clip(t/.004,0,1))(tm(d))
     root=2**(Q.get('key',0)/12);dark=[[146.8,220,293.7,349.2],[116.5,174.6,233.1,293.7],[130.8,196,261.6,329.6],[110,164.8,220,277.2]];lite=[[174.6,220,261.6,349.2],[196,246.9,293.7,392],[130.8,196,261.6,329.6],[174.6,261.6,349.2,440]]
-    m=np.zeros(N);bt=Q.get('beat',.27);tt=0.;k=0;br=Q.get('brighten',1e9);pat=[[0,2,1,3,2,1,3,2],[0,1,2,3,2,1,2,1],[0,3,2,1,3,2,1,2]][Q.get('pattern',0)%3]
+    m=np.zeros(N);bt=Q.get('beat',.27);tt=0.;k=0;brx=Q.get('brighten',1e9);pats=[[0,2,1,3,2,1,3,2],[0,1,2,3,2,1,2,1],[0,3,2,1,3,2,1,2],[0,2,3,2,1,3,2,1]];secs=Q.get('sections') or [[0,Q.get('key',0),Q.get('pattern',0),brx]]  # section: [from, key, pattern, brighten at]
     while tt<D-.4:
+        se=[q for q in secs if tt>=q[0]] or [secs[0]];se=se[-1];root=2**(se[1]/12);pat=pats[se[2]%4];br=se[3] if len(se)>3 else 1e9
+        if se[2]<0: tt+=bt;k+=1;continue
         c=(lite if tt>=br else dark)[int(tt//(bt*8))%4];i=int(tt*SR);p=pl(c[pat[k%8]]*root)[:N-i];m[i:i+len(p)]+=p*(.5 if k%8 else .8)
         if k%8==0: q=pl(c[0]*root/2,1.6)[:N-i];m[i:i+len(q)]+=q*.9
         tt+=bt;k+=1
-    m=lp(m,2600);mg=.21*np.clip(T/.6,0,1)*np.clip((D-T)/.5,0,1);ve=np.sqrt(np.convolve(v**2,np.ones(4800)/4800,'same'));dk=1-.5*np.clip(ve/.12,0,1)
+    m=lp(m,2600);mg=.21*Q.get('music',1)*np.clip(T/.6,0,1)*np.clip((D-T)/.5,0,1);ve=np.sqrt(np.maximum(uniform_filter1d(v**2,4800),0));dk=1-.5*np.clip(ve/.12,0,1)
     o=np.stack([v+X[0]*.42*dk+m*mg*(.7+.3*dk),v+X[1]*.42*dk+np.roll(m,520)*mg*(.7+.3*dk)],1);o=np.tanh(o)*.95;f=int(.25*SR);o[-f:]*=np.linspace(1,0,f)[:,None];sf.write(ep+'/mix.wav',o,SR);ff("-i",ep+"/mix.wav","-af","loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000",ep+"/mixn.wav")
 def finish(ep,name):
     sound(ep);out=f"{ep}/{name}";ff("-i",ep+"/silent.mp4","-i",ep+"/mixn.wav","-map","0:v","-map","1:a","-c:v","copy","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",out)
     pr=json.loads(subprocess.run(["ffprobe","-v","error","-show_entries","stream=codec_name,width,height:format=size,duration","-of","json",out],capture_output=True,text=True).stdout);d=float(pr['format']['duration'])
     e=subprocess.run(["ffmpeg","-hide_banner","-i",out,"-vf","blackdetect=d=0.15,freezedetect=n=-60dB:d=1.5","-af","ebur128","-f","null","-"],capture_output=True,text=True).stderr
     bad=[l.strip() for l in e.splitlines() if 'black_start' in l or 'freeze_start' in l];lu=[l for l in e.splitlines() if ' I: ' in l][-1].split()[1]
-    want=json.load(open(ep+'/timing.json'))['dur'];ff("-i",out,"-vf",f"fps={24/d:.4f},scale=216:-1,tile=8x3","-frames:v",1,ep+"/check.jpg")
-    v=pr['streams'][0];ok=v['width']==1080 and v['height']==1920 and abs(d-want)<.2 and not bad and d<175 and -16<float(lu)<-12
+    want=json.load(open(ep+'/timing.json'))['dur'];wd=wide(ep);ff("-i",out,"-vf",f"fps={48/d:.5f},scale=320:-1,tile=6x8" if wd else f"fps={24/d:.4f},scale=216:-1,tile=8x3","-frames:v",1,ep+"/check.jpg")
+    v=pr['streams'][0];ok=(v['width'],v['height'])==((1920,1080) if wd else (1080,1920)) and abs(d-want)<.2 and not bad and (wd or d<175) and -16<float(lu)<-12
     print(json.dumps({"file":out,"ok":ok,"seconds":round(d,1),"mb":round(int(pr['format']['size'])/1e6,1),"loudness":lu,"problems":bad}));print("Now look at",ep+"/check.jpg")
     if not ok: sys.exit("video failed its checks")
 c=sys.argv[1] if len(sys.argv)>1 else ''
 if c=='voice': voice(sys.argv[2])
 elif c=='stills': stills(sys.argv[2],sys.argv[3:])
 elif c=='render': render(*sys.argv[2:])
-elif c=='_seg': seg(sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),sys.argv[5])
+elif c=='patch': render(sys.argv[2],sys.argv[3],sys.argv[4],True)
+elif c=='_seg': seg(sys.argv[2],int(sys.argv[3]),int(sys.argv[4]))
 elif c=='finish': finish(sys.argv[2],sys.argv[3])
 else: print(__doc__)
