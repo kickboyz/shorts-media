@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The studio kit without its listening test, which runs before a video gets here.
+"""The studio kit without its listening tests, which run before a video gets here.
 Usage (from the kit root):
   make.py voice  EP            narration + word timings from EP/script.json
   make.py stills EP t1 t2 ...  frames at those seconds -> EP/sheet.jpg (look at it!)
@@ -30,13 +30,27 @@ def browser(p,port,w=False):
     if not pg.evaluate("window.ready"): sys.exit("PAGE ERROR: %s\n%s"%(pg.evaluate("window.err"),log[:8]))
     return b,pg
 def ff(*a): subprocess.run(["ffmpeg","-y","-loglevel","error",*map(str,a)],check=True)
+def narrator(ep,S):
+    """Returns take(line) -> audio, rate. "voice" in script.json: leave it out (or "narrator") for the channel's own voice. Any other name, such as "am_fenrir", is a Kokoro voice.
+    "pace" speeds the channel voice up or down (1.06 in a Short, 1.0 in a long video)."""
+    import soundfile as sf
+    who=S.get('voice','narrator');pace=S.get('pace',1.0 if S.get('wide') else 1.06)
+    if who in('narrator','am_michael'):   # am_michael was the old voice, until Jan 2, 2027
+        if not(os.path.exists(ROOT+'/vq/bin/python') and os.path.exists(ROOT+'/model/qwen06/model.safetensors')): subprocess.run(['bash',ROOT+'/setup.sh'])
+        r=subprocess.run([ROOT+'/vq/bin/python',ROOT+'/kit/voice.py',ep]) if os.path.exists(ROOT+'/vq/bin/python') and os.path.exists(ROOT+'/model/qwen06/model.safetensors') else None
+        if r and r.returncode==0:
+            def take(L):
+                o=f"{ep}/voice/_t.wav";ff("-i",f"{ep}/voice/{L['id']}.wav","-af",f"atempo={pace}",o);a,sr=sf.read(o);on=np.abs(a)>.02;g=.1/np.sqrt((a[on]**2).mean());return a*g*(1.19 if L is S['lines'][0] else 1),sr
+            return take
+        print("NEW VOICE DID NOT RUN: using the backup voice am_fenrir. Say so in the message to the owner.");who='am_fenrir'
+    from kokoro_onnx import Kokoro
+    k=Kokoro(ROOT+"/model/kokoro-v1.0.onnx",ROOT+"/model/voices-v1.0.bin");return lambda L:k.create(L['say'],voice=who,speed=S.get('speed',1.12),lang="en-us")
 def voice(ep):
     import soundfile as sf
-    from kokoro_onnx import Kokoro
-    S=json.load(open(ep+'/script.json'));k=Kokoro(ROOT+"/model/kokoro-v1.0.onnx",ROOT+"/model/voices-v1.0.bin")
+    S=json.load(open(ep+'/script.json'));take=narrator(ep,S)
     t=.12;words_out=[];cues={};trk=[]
     for L in S['lines']:
-        say,show=L['say'],L.get('show',L['say']);a,sr=k.create(say,voice=S.get('voice','am_michael'),speed=S.get('speed',1.12),lang="en-us")
+        say,show=L['say'],L.get('show',L['say']);a,sr=take(L)
         ix=np.where(np.abs(a)>.01)[0];a=a[max(0,ix[0]-400):ix[-1]+1200];d=len(a)/sr
         hop=int(sr*.01);e=np.array([np.sqrt((a[j:j+hop]**2).mean()) for j in range(0,len(a)-hop,hop)]);q=list(e<.012)+[False];runs=[];st=None
         for j,v in enumerate(q):
@@ -108,7 +122,7 @@ def sound(ep):
     from scipy.ndimage import uniform_filter1d
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p: b,pg=browser(p,serve(ep),wide(ep));Q=pg.evaluate("SOUND");b.close()
-    D=json.load(open(ep+'/timing.json'))['dur'];N=int(D*SR);T=np.arange(N)/SR;rg=np.random.default_rng(3);n,sr=sf.read(ep+'/narration.wav');v=resample_poly(n,2,1);v=np.pad(v,(0,max(0,N-len(v))))[:N];v=v/np.abs(v).max()*.9
+    D=json.load(open(ep+'/timing.json'))['dur'];N=int(D*SR);T=np.arange(N)/SR;rg=np.random.default_rng(3);ff("-i",ep+"/narration.wav","-af","highpass=f=75,equalizer=f=330:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=.9:g=1.5,equalizer=f=150:t=q:w=1:g=1.5,acompressor=threshold=0.06:ratio=4:attack=3:release=80:makeup=2.4,alimiter=limit=0.9:level=0",ep+"/narration_loud.wav");n,sr=sf.read(ep+'/narration_loud.wav');v=resample_poly(n,2,1);v=np.pad(v,(0,max(0,N-len(v))))[:N];v=v/np.abs(v).max()*.9
     bp=lambda x,a,b:sosfilt(butter(2,[a,b],'band',fs=SR,output='sos'),x);lp=lambda x,a:sosfilt(butter(2,a,'low',fs=SR,output='sos'),x);noise=rg.standard_normal
     env=lambda a,b,fi=.3,fo=.4:np.clip(np.minimum((T-a)/fi,(b-T)/fo),0,1);X=np.zeros((2,N));tm=lambda d:np.arange(int(d*SR))/SR
     G={'whoosh':lambda:(lambda t:bp(noise(len(t)),400,3200)*np.sin(np.pi*t/.45)**2)(tm(.45)),'boom':lambda:(lambda t:np.sin(2*np.pi*(46*t+6*(1-np.exp(-t*18))))*np.exp(-t*4.5))(tm(1.1)),'thud':lambda:(lambda t:np.sin(2*np.pi*95*t*np.exp(-t*2))*np.exp(-t*16))(tm(.35)),
@@ -130,7 +144,7 @@ def sound(ep):
         if k%8==0: q=pl(c[0]*root/2,1.6)[:N-i];m[i:i+len(q)]+=q*.9
         tt+=bt;k+=1
     m=lp(m,2600);mg=.21*Q.get('music',1)*np.clip(T/.6,0,1)*np.clip((D-T)/.5,0,1);ve=np.sqrt(np.maximum(uniform_filter1d(v**2,4800),0));dk=1-.5*np.clip(ve/.12,0,1)
-    o=np.stack([v+X[0]*.42*dk+m*mg*(.7+.3*dk),v+X[1]*.42*dk+np.roll(m,520)*mg*(.7+.3*dk)],1);o=np.tanh(o)*.95;f=int(.25*SR);o[-f:]*=np.linspace(1,0,f)[:,None];sf.write(ep+'/mix.wav',o,SR);ff("-i",ep+"/mix.wav","-af","loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000",ep+"/mixn.wav")
+    mu=mg*(.15+.85*dk);o=np.stack([v+X[0]*.42*dk+m*mu,v+X[1]*.42*dk+np.roll(m,520)*mu],1);o=np.tanh(o)*.95;f=int(.25*SR);o[-f:]*=np.linspace(1,0,f)[:,None];sf.write(ep+'/mix.wav',o,SR);ff("-i",ep+"/mix.wav","-af","loudnorm=I=-12.6:TP=-1:LRA=7,aresample=48000",ep+"/mixn.wav")
 def finish(ep,name):
     sound(ep);out=f"{ep}/{name}";ff("-i",ep+"/silent.mp4","-i",ep+"/mixn.wav","-map","0:v","-map","1:a","-c:v","copy","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",out)
     pr=json.loads(subprocess.run(["ffprobe","-v","error","-show_entries","stream=codec_name,width,height:format=size,duration","-of","json",out],capture_output=True,text=True).stdout);d=float(pr['format']['duration'])
