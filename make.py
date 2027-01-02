@@ -30,10 +30,11 @@ def browser(p,port,w=False):
     if not pg.evaluate("window.ready"): sys.exit("PAGE ERROR: %s\n%s"%(pg.evaluate("window.err"),log[:8]))
     return b,pg
 def ff(*a): subprocess.run(["ffmpeg","-y","-loglevel","error",*map(str,a)],check=True)
+WHO='narrator'
 def narrator(ep,S):
     """Returns take(line) -> audio, rate. "voice" in script.json: leave it out (or "narrator") for the channel's own voice. Any other name, such as "am_fenrir", is a Kokoro voice.
     "pace" speeds the channel voice up or down (1.06 in a Short, 1.0 in a long video)."""
-    import soundfile as sf
+    global WHO;import soundfile as sf
     who=S.get('voice','narrator');pace=S.get('pace',1.0 if S.get('wide') else 1.06)
     if who in('narrator','am_michael'):   # am_michael was the old voice, until Jan 2, 2027
         if not(os.path.exists(ROOT+'/vq/bin/python') and os.path.exists(ROOT+'/model/qwen06/model.safetensors')): subprocess.run(['bash',ROOT+'/setup.sh'])
@@ -44,7 +45,7 @@ def narrator(ep,S):
             return take
         print("NEW VOICE DID NOT RUN: using the backup voice am_fenrir. Say so in the message to the owner.");who='am_fenrir'
     from kokoro_onnx import Kokoro
-    k=Kokoro(ROOT+"/model/kokoro-v1.0.onnx",ROOT+"/model/voices-v1.0.bin");return lambda L:k.create(L['say'],voice=who,speed=S.get('speed',1.12),lang="en-us")
+    WHO=who;k=Kokoro(ROOT+"/model/kokoro-v1.0.onnx",ROOT+"/model/voices-v1.0.bin");return lambda L:k.create(L['say'],voice=who,speed=S.get('speed',1.12),lang="en-us")
 def voice(ep):
     import soundfile as sf
     S=json.load(open(ep+'/script.json'));take=narrator(ep,S)
@@ -75,7 +76,7 @@ def voice(ep):
             for y in ww: pts.append((X,X+y*kk));X+=y*kk
             s0=r[1];w0=j+1
         cues[L['id']]=[round(t,3),round(t+d,3)];words_out+=[[z,round(t+p,3),round(t+q2,3),L['id']] for z,(p,q2) in zip(W,pts)];trk.append((t,a));t+=d+L.get('gap',.17)
-    t+=S.get('tail',.7);json.dump({"dur":round(t,3),"cues":cues,"words":words_out},open(ep+"/timing.json","w"));m=np.zeros(int(t*sr)+sr)
+    t+=S.get('tail',.7);json.dump({"voice":WHO,"dur":round(t,3),"cues":cues,"words":words_out},open(ep+"/timing.json","w"));m=np.zeros(int(t*sr)+sr)
     for s,a in trk: n=int(s*sr);m[n:n+len(a)]+=a
     sf.write(ep+"/narration.wav",m[:int(t*sr)],sr);print("duration %.1fs"%t);print(' '.join(f"{w[0]}@{w[1]:.2f}[{w[3]}]" for w in words_out))
 def stills(ep,ts):
@@ -146,7 +147,7 @@ def sound(ep):
     m=lp(m,2600);mg=.21*Q.get('music',1)*np.clip(T/.6,0,1)*np.clip((D-T)/.5,0,1);ve=np.sqrt(np.maximum(uniform_filter1d(v**2,4800),0));dk=1-.5*np.clip(ve/.12,0,1)
     mu=mg*(.15+.85*dk);o=np.stack([v+X[0]*.42*dk+m*mu,v+X[1]*.42*dk+np.roll(m,520)*mu],1);o=np.tanh(o)*.95;f=int(.25*SR);o[-f:]*=np.linspace(1,0,f)[:,None];sf.write(ep+'/mix.wav',o,SR);ff("-i",ep+"/mix.wav","-af","loudnorm=I=-12.6:TP=-1:LRA=7,aresample=48000",ep+"/mixn.wav")
 def finish(ep,name):
-    sound(ep);out=f"{ep}/{name}";ff("-i",ep+"/silent.mp4","-i",ep+"/mixn.wav","-map","0:v","-map","1:a","-c:v","copy","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",out)
+    sound(ep);out=f"{ep}/{name}";ff("-i",ep+"/silent.mp4","-i",ep+"/mixn.wav","-map","0:v","-map","1:a","-c:v","copy","-c:a","aac","-b:a","192k","-shortest","-metadata","comment=voice: "+json.load(open(ep+'/timing.json')).get('voice','?'),"-movflags","+faststart",out)
     pr=json.loads(subprocess.run(["ffprobe","-v","error","-show_entries","stream=codec_name,width,height:format=size,duration","-of","json",out],capture_output=True,text=True).stdout);d=float(pr['format']['duration'])
     e=subprocess.run(["ffmpeg","-hide_banner","-i",out,"-vf","blackdetect=d=0.15,freezedetect=n=-60dB:d=1.5","-af","ebur128","-f","null","-"],capture_output=True,text=True).stderr
     bad=[l.strip() for l in e.splitlines() if 'black_start' in l or 'freeze_start' in l];lu=[l for l in e.splitlines() if ' I: ' in l][-1].split()[1]
