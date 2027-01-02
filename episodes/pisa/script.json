@@ -1,0 +1,62 @@
+{
+ "title": "They Saved the Tower of Pisa by Digging Under It",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "lines": [
+  {
+   "id": "a",
+   "say": "This tower was about to fall over. So engineers dug the ground out from under it.",
+   "gap": 0.22
+  },
+  {
+   "id": "b",
+   "say": "It sounds insane. But two earlier fixes had made it worse.",
+   "gap": 0.2
+  },
+  {
+   "id": "c",
+   "say": "By nineteen ninety, the Tower of Pisa leaned five and a half degrees. In computer models, it fell over at five point four.",
+   "show": "By 1990, the Tower of Pisa leaned 5.5 degrees. In computer models, it fell over at 5.4.",
+   "gap": 0.22
+  },
+  {
+   "id": "d",
+   "say": "People had tried to fix it. In nineteen thirty-four, Mussolini's engineers pumped tons of cement into the base. It leaned even more.",
+   "show": "People had tried to fix it. In 1934, Mussolini's engineers pumped tons of cement into the base. It leaned even more.",
+   "gap": 0.2
+  },
+  {
+   "id": "e",
+   "say": "In nineteen ninety-five, a new team froze the wet soil, so they could anchor the tower from below. In about a day, it moved as far as it normally did in a year.",
+   "show": "In 1995, a new team froze the wet soil, so they could anchor the tower from below. In about a day, it moved as far as it normally did in a year.",
+   "gap": 0.28
+  },
+  {
+   "id": "f",
+   "say": "So they stopped pulling on the tower, and went after the dirt. They drilled under the high side, and took out soil, a few dozen shovelfuls a day.",
+   "gap": 0.18
+  },
+  {
+   "id": "g",
+   "say": "The ground settled, and the tower eased back, about a foot and a half. Then they stopped, on purpose, to keep the famous lean.",
+   "gap": 0.3
+  },
+  {
+   "id": "h",
+   "say": "But here's the strange part. That soft ground is why it leans. And scientists say it's also why at least four strong earthquakes never knocked it down.",
+   "gap": 0.24
+  },
+  {
+   "id": "i",
+   "say": "The thing that was killing it, was protecting it too.",
+   "show": "The thing that was killing it was protecting it too.",
+   "gap": 0.34
+  },
+  {
+   "id": "j",
+   "say": "So if you could make it perfectly straight, would you? Or leave it leaning?",
+   "gap": 0.2
+  }
+ ],
+ "tail": 1.25
+}
