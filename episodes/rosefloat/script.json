@@ -1,0 +1,61 @@
+{
+ "title": "The Driver in This Rose Parade Float Can't See Ahead",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "lines": [
+  {
+   "id": "a",
+   "say": "The driver of this Rose Parade float can't see where it's going. It weighs more than twenty tons, and there are crowds on both sides.",
+   "show": "The driver of this Rose Parade float can't see where it's going. It weighs more than 20 tons, and there are crowds on both sides.",
+   "gap": 0.22
+  },
+  {
+   "id": "b",
+   "say": "Look inside. Under the flowers, there's a steel frame, an engine, and one cramped seat. No windshield. On many floats, just a hole in the floor.",
+   "gap": 0.24
+  },
+  {
+   "id": "c",
+   "say": "So how do they steer? They look straight down. There's a pink line painted along the middle of the street, and they follow it for five and a half miles.",
+   "show": "So how do they steer? They look straight down. There's a pink line painted along the middle of the street, and they follow it for 5 and a half miles.",
+   "gap": 0.26
+  },
+  {
+   "id": "d",
+   "say": "But a painted line can't warn you if somebody steps out in front.",
+   "gap": 0.2
+  },
+  {
+   "id": "e",
+   "say": "So a second person hides near the front, peeking out through the flowers.",
+   "gap": 0.14
+  },
+  {
+   "id": "e2",
+   "say": "They call out left. Right. Slower. Stop! On some floats, they even have their own brake.",
+   "gap": 0.26
+  },
+  {
+   "id": "f",
+   "say": "Then comes the bridge. Floats have to fit under sixteen and a half feet. And some stand thirty-five feet tall.",
+   "show": "Then comes the bridge. Floats have to fit under 16 and a half feet. And some stand 35 feet tall.",
+   "gap": 0.2
+  },
+  {
+   "id": "g",
+   "say": "So a third person works the hydraulics. In about sixty seconds, the whole thing folds down, rolls under, and stands back up.",
+   "show": "So a third person works the hydraulics. In about 60 seconds, the whole thing folds down, rolls under, and stands back up.",
+   "gap": 0.32
+  },
+  {
+   "id": "h",
+   "say": "And that pink line? It's been spotted there in September, with everyday traffic rolling right over it.",
+   "gap": 0.3
+  },
+  {
+   "id": "i",
+   "say": "So which job would you take? The wheel, or the brake?",
+   "gap": 0.2
+  }
+ ]
+}
