@@ -1,0 +1,53 @@
+{
+ "title": "Your Gas Pump Is Breathing Through This Tiny Hole",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "lines": [
+  {
+   "id": "a",
+   "say": "Your gas pump is breathing. And the second it can't, it shuts itself off.",
+   "gap": 0.22
+  },
+  {
+   "id": "b",
+   "say": "That's the click you hear when your tank is full. And there's nothing electronic behind it.",
+   "gap": 0.2
+  },
+  {
+   "id": "c",
+   "say": "Look at the tip of the nozzle. See that tiny hole? Gas doesn't come out of it. Air goes in, the whole time you're filling up.",
+   "gap": 0.2
+  },
+  {
+   "id": "d",
+   "say": "Here's what's pulling it. Inside the handle, the gas squeezes through a narrow throat. It speeds up, its pressure drops, and that sucks air up a thin tube, like a straw.",
+   "gap": 0.2
+  },
+  {
+   "id": "e",
+   "say": "While the air keeps coming, the valve stays open. But in your tank, the gas is rising. And when it covers that hole, no more air.",
+   "gap": 0.16
+  },
+  {
+   "id": "f",
+   "say": "Now all that suction pulls on a thin, flexible disk. The disk moves, a latch lets go, and a spring slams the valve shut. Click.",
+   "gap": 0.3
+  },
+  {
+   "id": "g",
+   "say": "No wires. No computer. Your full tank just put its thumb over the straw.",
+   "gap": 0.3
+  },
+  {
+   "id": "h",
+   "say": "But what if you squeeze one more time? The E P A has warned it can damage the part of your car that catches fumes. And at some stations, the extra gas gets sucked right back into the pump. After you paid for it.",
+   "show": "But what if you squeeze one more time? The EPA has warned it can damage the part of your car that catches fumes. And at some stations, the extra gas gets sucked right back into the pump. After you paid for it.",
+   "gap": 0.34
+  },
+  {
+   "id": "i",
+   "say": "So be honest. When it clicks, do you stop? Or squeeze a little more?",
+   "gap": 0.2
+  }
+ ]
+}
